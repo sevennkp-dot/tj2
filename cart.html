@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ชุมชนมาร์เก็ต - ตะกร้าสินค้า</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Be Vietnam Pro", sans-serif; min-height: max(884px, 100dvh); }
+  </style>
+  <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface">
+  <script src="shared/community-data.js"></script>
+  <script src="shared/community-state.js"></script>
+  <script src="shared/community-shell.js"></script>
+  <header class="fixed top-0 z-50 w-full border-b border-white/20 bg-surface/80 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-4">
+      <a href="marketplace.html" class="material-symbols-outlined text-on-surface-variant">arrow_back</a>
+      <h1 class="text-[20px] font-bold text-primary">ตะกร้าสินค้า</h1>
+      <span class="material-symbols-outlined text-primary">shopping_cart</span>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 pb-36 pt-20">
+    <section id="cart-list" class="space-y-4"></section>
+    <section class="mt-6 rounded-2xl bg-white p-5 shadow-sm">
+      <div class="mb-4 flex items-center justify-between border-b border-surface-container pb-3">
+        <h2 class="text-title-lg font-semibold">ข้อมูลจัดส่ง</h2>
+        <button id="edit-profile" class="text-primary text-sm font-semibold">ใช้ข้อมูลโปรไฟล์</button>
+      </div>
+      <div class="space-y-1">
+        <p id="delivery-name" class="font-semibold"></p>
+        <p id="delivery-address" class="text-on-surface-variant"></p>
+      </div>
+    </section>
+    <section class="mt-6 rounded-2xl bg-surface-container-low p-5">
+      <div class="flex items-center justify-between text-on-surface-variant">
+        <span>ยอดรวมสินค้า</span>
+        <span id="subtotal">฿0.00</span>
+      </div>
+      <div class="mt-3 flex items-center justify-between text-on-surface-variant">
+        <span>ค่าจัดส่ง</span>
+        <span id="shipping">฿20.00</span>
+      </div>
+      <div class="mt-4 flex items-center justify-between border-t border-outline-variant pt-4">
+        <span class="text-title-lg font-bold">ยอดสุทธิ</span>
+        <span id="grand-total" class="text-3xl font-extrabold text-primary">฿0.00</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="fixed bottom-0 left-0 w-full bg-white/95 px-4 pb-8 pt-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="mx-auto max-w-4xl">
+      <button id="checkout-btn" class="w-full rounded-full bg-primary py-4 text-title-lg font-semibold text-white">ยืนยันคำสั่งซื้อ</button>
+      <p id="cart-hint" class="mt-3 text-center text-xs text-on-surface-variant">คำสั่งซื้อจะถูกสร้างและแสดงในหน้าคำสั่งซื้อทันที</p>
+    </div>
+  </div>
+
+  <script>
+    function currency(value) {
+      return `฿${Number(value || 0).toLocaleString("th-TH", { minimumFractionDigits: 2 })}`;
+    }
+
+    function renderCart() {
+      const { cart, profile } = CommunityState.getState();
+      const list = document.getElementById("cart-list");
+      const subtotal = CommunityState.cartTotal();
+      const shipping = CommunityState.shippingFee();
+
+      document.getElementById("delivery-name").textContent = profile.name || "-";
+      document.getElementById("delivery-address").textContent = profile.address || "-";
+      document.getElementById("subtotal").textContent = currency(subtotal);
+      document.getElementById("shipping").textContent = currency(shipping);
+      document.getElementById("grand-total").textContent = currency(CommunityState.orderTotal());
+
+      if (!cart.length) {
+        list.innerHTML = '<div class="rounded-2xl border border-dashed border-outline-variant bg-surface-container-low p-8 text-center text-on-surface-variant">ยังไม่มีสินค้าในตะกร้า</div>';
+        document.getElementById("checkout-btn").disabled = true;
+        document.getElementById("checkout-btn").className = "w-full rounded-full bg-surface-container-high py-4 text-title-lg font-semibold text-on-surface-variant";
+        return;
+      }
+
+      document.getElementById("checkout-btn").disabled = false;
+      document.getElementById("checkout-btn").className = "w-full rounded-full bg-primary py-4 text-title-lg font-semibold text-white";
+      list.innerHTML = cart.map((item) => `
+        <article class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm">
+          <img src="${item.image}" alt="${item.name}" class="h-20 w-20 rounded-xl object-cover" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold text-on-surface">${item.name}</h3>
+            <p class="text-sm text-on-surface-variant">${item.seller}</p>
+            <p class="mt-2 font-bold text-primary">${currency(item.price)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-action="decrease" data-id="${item.id}" class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-container-high">-</button>
+            <span class="w-6 text-center font-semibold">${item.quantity || 1}</span>
+            <button data-action="increase" data-id="${item.id}" class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-on-primary-container">+</button>
+            <button data-action="remove" data-id="${item.id}" class="ml-2 text-error">ลบ</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const { action, id } = target.dataset;
+      const { cart } = CommunityState.getState();
+      const item = cart.find((entry) => String(entry.id) === String(id));
+      if (!item) return;
+      if (action === "increase") CommunityState.updateCartQuantity(id, (item.quantity || 1) + 1);
+      if (action === "decrease") CommunityState.updateCartQuantity(id, Math.max(1, (item.quantity || 1) - 1));
+      if (action === "remove") CommunityState.removeFromCart(id);
+      renderCart();
+    });
+
+    document.getElementById("checkout-btn").addEventListener("click", () => {
+      const order = CommunityState.placeOrder("promptpay");
+      if (!order) return;
+      window.location.href = "order.html";
+    });
+
+    CommunityState.subscribe(renderCart);
+    renderCart();
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ชุมชนมาร์เก็ต - คำสั่งซื้อ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>body { font-family: "Be Vietnam Pro", sans-serif; min-height: max(884px, 100dvh); }</style>
+  <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface">
+  <script src="shared/community-data.js"></script>
+  <script src="shared/community-state.js"></script>
+  <script src="shared/community-shell.js"></script>
+  <header class="fixed top-0 z-50 w-full border-b border-white/20 bg-surface/80 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-4">
+      <a href="dashboard.html" class="material-symbols-outlined text-on-surface-variant">arrow_back</a>
+      <h1 class="text-[20px] font-bold text-primary">คำสั่งซื้อ</h1>
+      <span class="material-symbols-outlined text-primary">receipt_long</span>
+    </div>
+  </header>
+  <main class="mx-auto max-w-4xl px-4 pb-32 pt-20">
+    <section id="latest-order" class="space-y-4"></section>
+    <section class="mt-8">
+      <h2 class="mb-4 text-title-lg font-semibold">ประวัติคำสั่งซื้อ</h2>
+      <div id="order-history" class="space-y-4"></div>
+    </section>
+  </main>
+  <nav class="fixed bottom-0 w-full rounded-t-xl bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
+    <div class="flex h-20 items-center justify-around px-2">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="dashboard.html"><span class="material-symbols-outlined">home</span><span class="text-[11px]">หน้าแรก</span></a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="marketplace.html"><span class="material-symbols-outlined">storefront</span><span class="text-[11px]">ตลาด</span></a>
+      <a class="flex flex-col items-center justify-center rounded-full bg-primary-container px-4 py-1 text-on-primary-container" href="order.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">receipt_long</span><span class="text-[11px]">คำสั่งซื้อ</span></a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="notifications.html"><span class="material-symbols-outlined">notifications</span><span class="text-[11px]">แจ้งเตือน</span></a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="user_profile.html"><span class="material-symbols-outlined">person</span><span class="text-[11px]">โปรไฟล์</span></a>
+    </div>
+  </nav>
+  <script>
+    function money(value) {
+      return `฿${Number(value || 0).toLocaleString("th-TH", { minimumFractionDigits: 2 })}`;
+    }
+
+    function renderOrders() {
+      const { orders } = CommunityState.getState();
+      const latest = document.getElementById("latest-order");
+      const history = document.getElementById("order-history");
+
+      if (!orders.length) {
+        latest.innerHTML = '<div class="rounded-2xl border border-dashed border-outline-variant bg-surface-container-low p-8 text-center text-on-surface-variant">ยังไม่มีคำสั่งซื้อ</div>';
+        history.innerHTML = "";
+        return;
+      }
+
+      const [current, ...rest] = orders;
+      latest.innerHTML = `
+        <article class="rounded-3xl bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm text-on-surface-variant">คำสั่งซื้อล่าสุด</p>
+              <h2 class="text-title-lg font-bold text-primary">${current.id}</h2>
+            </div>
+            <span class="rounded-full bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary-container">${current.status}</span>
+          </div>
+          <div class="mt-5 grid gap-3 md:grid-cols-3">
+            <div class="rounded-2xl bg-surface-container-low p-4"><p class="text-sm text-on-surface-variant">ชำระเงิน</p><p class="mt-1 font-semibold">${current.paymentMethod}</p></div>
+            <div class="rounded-2xl bg-surface-container-low p-4"><p class="text-sm text-on-surface-variant">รวมทั้งหมด</p><p class="mt-1 font-semibold">${money(current.total)}</p></div>
+            <div class="rounded-2xl bg-surface-container-low p-4"><p class="text-sm text-on-surface-variant">เวลาถึงโดยประมาณ</p><p class="mt-1 font-semibold">${current.etaMinutes} นาที</p></div>
+          </div>
+        </article>
+      `;
+
+      history.innerHTML = orders.map((order) => `
+        <article class="rounded-2xl bg-white p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="font-semibold text-on-surface">${order.id}</h3>
+              <p class="text-sm text-on-surface-variant">${new Date(order.createdAt).toLocaleString("th-TH")}</p>
+            </div>
+            <span class="text-primary font-semibold">${money(order.total)}</span>
+          </div>
+          <div class="mt-3 text-sm text-on-surface-variant">${order.items.map((item) => `${item.name} x${item.quantity || 1}`).join(", ")}</div>
+        </article>
+      `).join("");
+    }
+
+    renderOrders();
+    CommunityState.subscribe(renderOrders);
+  </script>
+</body>
+</html>
+
+
+

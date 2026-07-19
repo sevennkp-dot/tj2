@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ชุมชนมาร์เก็ต - ตลาดชุมชน</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#edeeef",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#693c00",
+            "inverse-surface": "#2e3132",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#ffdcbe",
+            "inverse-primary": "#88d982",
+            "on-surface": "#191c1d",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#ffb870",
+            "on-tertiary-fixed-variant": "#0c5216",
+            "primary-fixed": "#a3f69c",
+            "outline": "#707a6c",
+            "tertiary-container": "#3a7b39",
+            "on-secondary": "#ffffff",
+            "primary-container": "#2e7d32",
+            "on-primary-container": "#cbffc2",
+            "surface-container-high": "#e7e8e9",
+            "error-container": "#ffdad6",
+            "on-background": "#191c1d",
+            "surface-container-low": "#f3f4f5",
+            "primary": "#0d631b",
+            "on-tertiary-fixed": "#002203",
+            "on-tertiary-container": "#c8ffbf",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#2c1600",
+            "on-primary-fixed": "#002204",
+            "surface-variant": "#e1e3e4",
+            "tertiary": "#1f6223",
+            "secondary": "#8b5000",
+            "surface": "#f8f9fa",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#005312",
+            "surface-dim": "#d9dadb",
+            "tertiary-fixed": "#acf4a4",
+            "background": "#f8f9fa",
+            "surface-tint": "#1b6d24",
+            "on-secondary-container": "#653900",
+            "primary-fixed-dim": "#88d982",
+            "tertiary-fixed-dim": "#91d78a",
+            "surface-bright": "#f8f9fa",
+            "on-surface-variant": "#40493d",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-highest": "#e1e3e4",
+            "secondary-container": "#ff9800",
+            "outline-variant": "#bfcaba"
+          },
+          spacing: {
+            "margin-desktop": "64px",
+            "margin-mobile": "16px"
+          },
+          fontSize: {
+            "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+            "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+            "title-lg": ["22px", { lineHeight: "28px", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Be Vietnam Pro", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      min-height: max(884px, 100dvh);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .market-ambient {
+      background:
+        radial-gradient(circle at top left, rgba(136, 217, 130, 0.18), transparent 26%),
+        radial-gradient(circle at 85% 18%, rgba(255, 152, 0, 0.14), transparent 24%),
+        linear-gradient(180deg, #f8faf7 0%, #f4f7f1 100%);
+    }
+    .market-hero-mesh {
+      background:
+        radial-gradient(circle at 20% 28%, rgba(255,255,255,0.14), transparent 28%),
+        radial-gradient(circle at 78% 22%, rgba(245,158,11,0.18), transparent 24%),
+        radial-gradient(circle at 82% 80%, rgba(203,255,194,0.15), transparent 22%);
+    }
+  </style>
+  <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="market-ambient bg-background text-on-surface">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -left-24 top-32 h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
+    <div class="absolute right-[-40px] top-56 h-72 w-72 rounded-full bg-secondary-container/12 blur-3xl"></div>
+  </div>
+  <header class="fixed top-0 z-50 w-full border-b border-white/20 bg-surface/80 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-margin-mobile md:px-margin-desktop">
+      <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container-high transition-all active:scale-95">
+          <span class="material-symbols-outlined text-primary">arrow_back</span>
+        </a>
+        <div>
+          <p class="text-label-md uppercase tracking-[0.24em] text-on-surface-variant">Community Market</p>
+          <h1 class="text-[20px] font-bold text-primary">ตลาดชุมชน</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="user_profile.html" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined">person</span>
+        </a>
+        <a href="cart.html" class="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container-high transition-all active:scale-95 text-primary">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span id="cart-badge" class="absolute -right-1 -top-1 hidden min-w-5 h-5 items-center justify-center rounded-full bg-error px-1 text-[10px] font-semibold text-white">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-7xl px-margin-mobile pb-32 pt-20 md:px-margin-desktop">
+    <section class="market-hero-mesh relative mb-8 overflow-hidden rounded-[36px] border border-primary/10 bg-[linear-gradient(135deg,#0d631b_0%,#126f20_45%,#1f6223_100%)] p-6 text-white shadow-[0_28px_60px_rgba(13,99,27,0.22)] md:p-8">
+      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.06),transparent_45%)]"></div>
+      <div class="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-label-md uppercase tracking-[0.24em] backdrop-blur-sm">Community Market</span>
+            <span class="rounded-full bg-secondary-container px-4 py-1.5 text-label-md text-on-secondary-container">สดใหม่ ส่งไว ใกล้บ้าน</span>
+          </div>
+          <div>
+            <h2 class="text-[30px] font-extrabold leading-[1.15] text-white md:text-[40px]">เลือกซื้อสินค้าท้องถิ่นแบบพรีเมียม แต่ใช้งานง่ายเหมือนตลาดใกล้บ้าน</h2>
+            <p class="mt-3 max-w-2xl text-[15px] leading-7 text-white/82">รวมร้านเด่น สินค้าขายดี และรายการพร้อมส่งไว้ในหน้าที่อ่านง่าย สแกนเร็ว และเหมาะกับการสั่งผ่านมือถือจริง</p>
+          </div>
+        </div>
+        <div class="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          <div class="rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+            <p class="text-label-md uppercase tracking-[0.2em] text-white/70">พร้อมส่ง</p>
+            <p class="mt-2 text-[28px] font-extrabold text-white">15 นาที</p>
+            <p class="mt-1 text-sm text-white/72">ในพื้นที่บริการหลัก</p>
+          </div>
+          <div class="rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+            <p class="text-label-md uppercase tracking-[0.2em] text-white/70">ร้านเด่น</p>
+            <p class="mt-2 text-[28px] font-extrabold text-white">24 ร้าน</p>
+            <p class="mt-1 text-sm text-white/72">คัดจากร้านยอดนิยม</p>
+          </div>
+          <div class="rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+            <p class="text-label-md uppercase tracking-[0.2em] text-white/70">ประสบการณ์</p>
+            <p class="mt-2 text-[28px] font-extrabold text-white">เรียบง่าย</p>
+            <p class="mt-1 text-sm text-white/72">เหมาะกับผู้ใช้ทุกวัย</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-8 rounded-[32px] border border-outline-variant/20 bg-white/88 p-5 shadow-[0_16px_40px_rgba(15,23,42,0.06)] backdrop-blur-sm">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">Search & Filter</p>
+          <h3 class="mt-2 text-title-lg text-on-surface">ค้นหาสินค้าและร้านค้าที่คุณต้องการ</h3>
+          <p class="mt-1 text-body-md text-on-surface-variant">ใช้คำค้นหาและหมวดหมู่เพื่อดูเฉพาะรายการที่ตรงกับสิ่งที่คุณกำลังหา</p>
+        </div>
+        <div class="w-full max-w-xl">
+          <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-on-surface-variant">
+              <span class="material-symbols-outlined">search</span>
+            </span>
+            <input id="search-input" type="text" placeholder="ค้นหาสินค้า ร้านค้า หรือหมวดหมู่..." class="h-13 w-full rounded-2xl border border-outline-variant/50 bg-surface-container-low pl-12 pr-4 text-body-md outline-none transition-all focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10" />
+          </div>
+        </div>
+      </div>
+      <div class="no-scrollbar mt-5 flex gap-3 overflow-x-auto pb-1">
+        <button data-category="all" class="filter-chip whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-label-lg text-on-primary shadow-sm active:scale-95 transition-all">ทั้งหมด</button>
+        <button data-category="อาหาร" class="filter-chip whitespace-nowrap rounded-full border border-outline-variant/70 bg-white px-5 py-2.5 text-label-lg text-on-surface-variant transition-all hover:bg-surface-container-low">อาหาร</button>
+        <button data-category="ผลไม้" class="filter-chip whitespace-nowrap rounded-full border border-outline-variant/70 bg-white px-5 py-2.5 text-label-lg text-on-surface-variant transition-all hover:bg-surface-container-low">ผลไม้</button>
+        <button data-category="ผัก" class="filter-chip whitespace-nowrap rounded-full border border-outline-variant/70 bg-white px-5 py-2.5 text-label-lg text-on-surface-variant transition-all hover:bg-surface-container-low">ผัก</button>
+        <button data-category="เครื่องดื่ม" class="filter-chip whitespace-nowrap rounded-full border border-outline-variant/70 bg-white px-5 py-2.5 text-label-lg text-on-surface-variant transition-all hover:bg-surface-container-low">เครื่องดื่ม</button>
+        <button data-category="หัตถกรรม" class="filter-chip whitespace-nowrap rounded-full border border-outline-variant/70 bg-white px-5 py-2.5 text-label-lg text-on-surface-variant transition-all hover:bg-surface-container-low">หัตถกรรม</button>
+      </div>
+    </section>
+
+    <section class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">Curated Products</p>
+        <h3 class="mt-2 text-title-lg text-on-surface">รายการสินค้าในตลาด</h3>
+        <p class="text-body-md text-on-surface-variant">การ์ดสินค้าออกแบบให้สแกนราคา ร้านค้า และการจัดส่งได้เร็วในหน้าจอเดียว</p>
+      </div>
+      <div class="rounded-full border border-primary/10 bg-white/80 px-4 py-2 text-label-lg text-primary shadow-sm">อัปเดตล่าสุดวันนี้</div>
+    </section>
+
+    <section id="product-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"></section>
+  </main>
+
+  <nav class="fixed bottom-0 z-50 w-full rounded-t-xl bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
+    <div class="flex h-20 items-center justify-around px-2">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="dashboard.html">
+        <span class="material-symbols-outlined">home</span>
+        <span class="text-label-md">หน้าแรก</span>
+      </a>
+      <a class="flex flex-col items-center justify-center rounded-full bg-primary-container px-4 py-1 text-on-primary-container active:scale-90 transition-transform" href="marketplace.html">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+        <span class="text-label-md">ตลาด</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="order.html">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span class="text-label-md">คำสั่งซื้อ</span>
+      </a>
+      <a class="relative flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="notifications.html">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="text-label-md">แจ้งเตือน</span>
+        <span class="absolute right-2 top-1 h-2 w-2 rounded-full bg-error"></span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="user_profile.html">
+        <span class="material-symbols-outlined">person</span>
+        <span class="text-label-md">โปรไฟล์</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const SUPABASE_URL = "https://aricpaguddwrgrapizii.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFyaWNwYWd1ZGR3cmdyYXBpemlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NTI3NzEsImV4cCI6MjA5OTIyODc3MX0.9owrIhDAE9akWQ4oV1OW30uspoZdi66OvFQluG12wYY";
+    const fallbackProducts = [
+      { id: 1, name: "มะม่วงน้ำดอกไม้", price: 85, shop_name: "สวนสมหวัง", image_url: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=80", category: "ผลไม้", badge: "ขายดี" },
+      { id: 2, name: "น้ำผึ้งป่าเดือนห้า", price: 220, shop_name: "วิสาหกิจชุมชนบ้านเหนือ", image_url: "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=80", category: "อาหาร", badge: "แนะนำ" },
+      { id: 3, name: "ผักสลัดปลอดสาร", price: 45, shop_name: "แปลงผักลุงชาญ", image_url: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80", category: "ผัก", badge: "สดใหม่" },
+      { id: 4, name: "น้ำตะไคร้ใบเตย", price: 30, shop_name: "ครัวชุมชนสุขใจ", image_url: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80", category: "เครื่องดื่ม", badge: "พร้อมส่ง" },
+      { id: 5, name: "ตะกร้าสานมือ", price: 280, shop_name: "กลุ่มแม่บ้านจักสาน", image_url: "https://images.unsplash.com/photo-1615485925873-9b7d51b6d1f7?auto=format&fit=crop&w=900&q=80", category: "หัตถกรรม", badge: "OTOP" },
+      { id: 6, name: "ข้าวหอมมะลิ 5 กก.", price: 195, shop_name: "สหกรณ์การเกษตร", image_url: "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=900&q=80", category: "อาหาร", badge: "คุ้มค่า" }
+    ];
+
+    const productGrid = document.getElementById("product-grid");
+    const searchInput = document.getElementById("search-input");
+    const cartBadge = document.getElementById("cart-badge");
+    let allProducts = [];
+    let selectedCategory = "all";
+
+    function updateCartBadge() {
+      const count = window.CommunityState ? window.CommunityState.cartCount() : 0;
+      if (!cartBadge) return;
+      cartBadge.textContent = count;
+      cartBadge.classList.toggle("hidden", count === 0);
+      cartBadge.classList.toggle("flex", count > 0);
+    }
+
+    function addToCart(product) {
+      if (window.CommunityState) {
+        window.CommunityState.addToCart({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          seller: product.shop_name || product.seller,
+          image: product.image_url || product.image,
+          category: product.category
+        });
+        updateCartBadge();
+      }
+    }
+
+    async function fetchProducts() {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/products?select=id,name,price,image_url,description,shop_name,category`, {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Accept: "application/json"
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`Supabase request failed: ${response.status}`);
+      }
+
+      return response.json();
+    }
+
+    function getFilteredProducts() {
+      const keyword = (searchInput?.value || "").trim().toLowerCase();
+      return allProducts.filter((product) => {
+        const category = (product.category || "").toLowerCase();
+        const matchesCategory = selectedCategory === "all" || category === selectedCategory.toLowerCase();
+        const haystack = `${product.name || ""} ${product.shop_name || ""} ${product.category || ""}`.toLowerCase();
+        const matchesSearch = !keyword || haystack.includes(keyword);
+        return matchesCategory && matchesSearch;
+      });
+    }
+
+    function renderProducts() {
+      if (!productGrid) return;
+      const filtered = getFilteredProducts();
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-dashed border-outline-variant bg-surface-container-low p-8 text-center">
+            <p class="text-title-lg text-on-surface">ไม่พบสินค้าที่ตรงกับการค้นหา</p>
+            <p class="mt-2 text-body-md text-on-surface-variant">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่อื่นเพื่อดูรายการเพิ่มเติม</p>
+          </div>
+        `;
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map((product) => `
+        <article class="group flex flex-col overflow-hidden rounded-[32px] border border-outline-variant/20 bg-white/92 shadow-[0_16px_36px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(15,23,42,0.10)]">
+          <div class="relative h-56 overflow-hidden bg-surface-container-high">
+            <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="${product.image_url || fallbackProducts[0].image_url}" alt="${product.name || "สินค้า"}" />
+            <div class="absolute inset-x-0 top-0 flex items-start justify-between p-4">
+              <span class="rounded-full bg-primary px-3 py-1 text-[11px] font-bold tracking-wide text-white">${product.category || "สินค้า"}</span>
+              <span class="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-secondary shadow-sm">${product.badge || "แนะนำ"}</span>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="text-[20px] font-bold leading-7 text-on-surface">${product.name || "สินค้าในชุมชน"}</h4>
+                <p class="mt-1 text-body-md text-on-surface-variant">${product.shop_name || "ร้านค้าชุมชน"}</p>
+              </div>
+              <div class="rounded-2xl bg-secondary-fixed px-3 py-1.5 text-[11px] font-bold text-on-secondary-fixed-variant shadow-sm">4.8 ★</div>
+            </div>
+            <div class="mt-4 grid grid-cols-1 gap-2 rounded-2xl bg-surface-container-low p-3 text-body-md text-on-surface-variant">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-primary">storefront</span>
+                <span>ร้านคัดเลือกในชุมชน</span>
+              </div>
+              <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary">local_shipping</span>
+                <span>จัดส่งในพื้นที่ภายใน 15-20 นาที</span>
+              </div>
+            </div>
+            <div class="mt-auto pt-5">
+              <div class="flex items-end justify-between gap-4 border-t border-outline-variant/20 pt-4">
+                <div>
+                  <p class="text-label-md uppercase tracking-[0.18em] text-on-surface-variant">ราคา</p>
+                  <p class="mt-1 text-[28px] font-extrabold leading-none text-primary">฿${Number(product.price || 0).toLocaleString("th-TH", { minimumFractionDigits: 2 })}</p>
+                </div>
+                <button onclick='addToCart(${JSON.stringify(product)})' class="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-label-lg text-on-primary shadow-md transition-all hover:bg-primary-container active:scale-95">
+                  <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                  เพิ่มลงตะกร้า
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadProducts() {
+      if (!productGrid) return;
+      productGrid.innerHTML = `
+        <div class="col-span-full rounded-3xl border border-dashed border-outline-variant bg-surface-container-low p-8 text-center">
+          <p class="text-title-lg text-on-surface">กำลังโหลดข้อมูลสินค้า...</p>
+          <p class="mt-2 text-body-md text-on-surface-variant">ถ้าเชื่อมต่อข้อมูลไม่ได้ ระบบจะใช้ข้อมูลตัวอย่างแทน</p>
+        </div>
+      `;
+
+      try {
+        const products = await fetchProducts();
+        allProducts = Array.isArray(products) && products.length ? products : fallbackProducts;
+      } catch (error) {
+        allProducts = fallbackProducts;
+        console.error(error);
+      }
+
+      renderProducts();
+    }
+
+    document.querySelectorAll(".filter-chip").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.className = "filter-chip whitespace-nowrap rounded-full border border-outline-variant bg-white px-5 py-2.5 text-label-lg text-on-surface-variant transition-all hover:bg-surface-container-low";
+        });
+        button.className = "filter-chip whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-label-lg text-on-primary shadow-sm active:scale-95 transition-all";
+        selectedCategory = button.dataset.category || "all";
+        renderProducts();
+      });
+    });
+
+    searchInput?.addEventListener("input", renderProducts);
+    updateCartBadge();
+    loadProducts();
+  </script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body>
+</html>
+
+
+
+
+

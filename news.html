@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ชุมชนมาร์เก็ต - ข่าวสารชุมชน</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#edeeef",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffdcbe",
+                        "inverse-primary": "#88d982",
+                        "on-surface": "#191c1d",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb870",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "primary-fixed": "#a3f69c",
+                        "outline": "#707a6c",
+                        "tertiary-container": "#3a7b39",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2e7d32",
+                        "on-primary-container": "#cbffc2",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "primary": "#0d631b",
+                        "on-tertiary-fixed": "#002203",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#2c1600",
+                        "on-primary-fixed": "#002204",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#1f6223",
+                        "secondary": "#8b5000",
+                        "surface": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#005312",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed": "#acf4a4",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#1b6d24",
+                        "on-secondary-container": "#653900",
+                        "primary-fixed-dim": "#88d982",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#40493d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-container": "#ff9800",
+                        "outline-variant": "#bfcaba"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["beVietnamPro"],
+                        "headline-lg": ["beVietnamPro"],
+                        "body-md": ["beVietnamPro"],
+                        "display-lg": ["beVietnamPro"],
+                        "body-lg": ["beVietnamPro"],
+                        "headline-lg-mobile": ["beVietnamPro"],
+                        "title-lg": ["beVietnamPro"],
+                        "label-md": ["beVietnamPro"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: max(884px, 100dvh);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+  <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-white/20 shadow-sm flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16">
+    <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-all active:scale-95">
+            <span class="material-symbols-outlined text-primary">arrow_back</span>
+        </a>
+        <h1 class="font-headline-lg-mobile text-[20px] font-bold text-primary">ข่าวสารและกิจกรรม</h1>
+    </div>
+    <div class="flex items-center gap-2">
+        <a href="user_profile.html" class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center text-on-primary-container block">
+            <span class="material-symbols-outlined">person</span>
+        </a>
+        <a href="cart.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-primary relative">
+            <span class="material-symbols-outlined">shopping_cart</span>
+        </a>
+    </div>
+</header>
+
+<main class="pt-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+    <!-- Header banner & Search -->
+    <section class="mt-4">
+        <div class="bg-primary/5 rounded-3xl p-6 border border-primary/10 flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+            <div class="flex-1 space-y-2">
+                <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-md font-label-md w-fit inline-block">เรื่องเด่นในหมู่บ้าน</span>
+                <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">ข่าวสารแจ้งประชาสัมพันธ์</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">ไม่พลาดทุกกิจกรรมงานบุญ ประชุมหมู่บ้าน และการพัฒนาในพื้นที่</p>
+            </div>
+            <div class="w-full md:w-80 relative">
+                <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+                    <span class="material-symbols-outlined">search</span>
+                </div>
+                <input id="search-input" class="w-full h-12 pl-12 pr-4 bg-white border border-outline-variant focus:border-primary rounded-xl transition-all outline-none font-body-md text-body-md placeholder:text-on-surface-variant/60 shadow-sm" placeholder="ค้นหาประกาศ ข่าว กิจกรรม..." type="text"/>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Chips -->
+    <section class="mb-8">
+        <div class="flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
+            <button onclick="filterType('all', this)" class="category-chip flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-full font-label-lg text-label-lg whitespace-nowrap shadow-md active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[20px]">grid_view</span> ทั้งหมด
+            </button>
+            <button onclick="filterType('news', this)" class="category-chip flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-all">
+                <span class="material-symbols-outlined text-[20px]">feed</span> ข่าวประชาสัมพันธ์
+            </button>
+            <button onclick="filterType('event', this)" class="category-chip flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-all">
+                <span class="material-symbols-outlined text-[20px]">calendar_month</span> กิจกรรมชุมชน
+            </button>
+            <button onclick="filterType('announce', this)" class="category-chip flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-all">
+                <span class="material-symbols-outlined text-[20px]">campaign</span> แจ้งเตือนด่วน
+            </button>
+        </div>
+    </section>
+
+    <!-- News Grid -->
+    <section>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Card 1 -->
+            <div data-category="event" class="news-card bg-white rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-all flex flex-col group">
+                <div class="h-48 overflow-hidden relative">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80" alt="Alms Offering"/>
+                    <div class="absolute top-3 left-3 bg-primary text-on-primary px-3 py-1 rounded-full text-label-sm font-label-md shadow-sm">
+                        กิจกรรมชุมชน
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="flex items-center gap-2 text-on-surface-variant text-xs mb-2">
+                        <span class="material-symbols-outlined text-sm">schedule</span> 25 ต.ค. 2569
+                        <span>•</span>
+                        <span class="material-symbols-outlined text-sm">location_on</span> วัดชุมชนพัฒนา
+                    </div>
+                    <h3 class="font-title-lg text-headline-sm font-bold text-on-surface mb-2">ขอเชิญร่วมงานบุญทอดกฐินสามัคคี ประจำปี 2569</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant flex-grow">ร่วมสืบสานประเพณีอันดีงาม สมทบทุนสร้างอาคารศาสนสถานเอนกประสงค์และร่วมออกโรงทาน ณ วัดประจำหมู่บ้านชลธารพัฒนา...</p>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="openModal(1)" class="text-primary hover:text-primary-container font-label-lg text-label-lg flex items-center gap-1">
+                            อ่านรายละเอียดเพิ่มเติม <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div data-category="news" class="news-card bg-white rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-all flex flex-col group">
+                <div class="h-48 overflow-hidden relative">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80" alt="Agriculture Workshop"/>
+                    <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-label-md shadow-sm">
+                        รับสมัครด่วน
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="flex items-center gap-2 text-on-surface-variant text-xs mb-2">
+                        <span class="material-symbols-outlined text-sm">schedule</span> 28 ต.ค. 2569
+                        <span>•</span>
+                        <span class="material-symbols-outlined text-sm">location_on</span> ศูนย์การเรียนรู้เกษตรกร
+                    </div>
+                    <h3 class="font-title-lg text-headline-sm font-bold text-on-surface mb-2">โครงการอบรมเกษตรอินทรีย์และระบบควบคุมน้ำอัจฉริยะ</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant flex-grow">เรียนรู้วิธีการทำปุ๋ยชีวภาพทดแทนปุ๋ยเคมี พร้อมแนะนำชุดควบคุมรดน้ำอัตโนมัติ สั่งการผ่านฟาร์มจำลองลดต้นทุนได้จริง...</p>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="openModal(2)" class="text-primary hover:text-primary-container font-label-lg text-label-lg flex items-center gap-1">
+                            อ่านรายละเอียดเพิ่มเติม <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div data-category="announce" class="news-card bg-white rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-all flex flex-col group">
+                <div class="h-48 overflow-hidden relative">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" alt="Health Clinic"/>
+                    <div class="absolute top-3 left-3 bg-error-container text-on-error-container px-3 py-1 rounded-full text-label-sm font-label-md shadow-sm">
+                        สิทธิประโยชน์
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="flex items-center gap-2 text-on-surface-variant text-xs mb-2">
+                        <span class="material-symbols-outlined text-sm">schedule</span> 1 พ.ย. 2569
+                        <span>•</span>
+                        <span class="material-symbols-outlined text-sm">location_on</span> โรงพยาบาลส่งเสริมสุขภาพตำบล
+                    </div>
+                    <h3 class="font-title-lg text-headline-sm font-bold text-on-surface mb-2">หน่วยตรวจสุขภาพและฉีดวัคซีนสัตว์เลี้ยงฟรีในหมู่บ้าน</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant flex-grow">ปศุสัตว์ร่วมกับ อสม. ให้บริการฉีดวัคซีนและทำหมันสุนัข/แมว ฟรีไม่มีค่าใช้จ่ายจำกัดสิทธิ์ ลงทะเบียนล่วงหน้าเพื่อเตรียมยา...</p>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="openModal(3)" class="text-primary hover:text-primary-container font-label-lg text-label-lg flex items-center gap-1">
+                            อ่านรายละเอียดเพิ่มเติม <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div data-category="news" class="news-card bg-white rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-all flex flex-col group">
+                <div class="h-48 overflow-hidden relative">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Audit Report"/>
+                    <div class="absolute top-3 left-3 bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-label-md shadow-sm">
+                        แจ้งเพื่อทราบ
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="flex items-center gap-2 text-on-surface-variant text-xs mb-2">
+                        <span class="material-symbols-outlined text-sm">schedule</span> 24 ต.ค. 2569
+                        <span>•</span>
+                        <span class="material-symbols-outlined text-sm">location_on</span> ที่ทำการกองทุนหมู่บ้าน
+                    </div>
+                    <h3 class="font-title-lg text-headline-sm font-bold text-on-surface mb-2">สรุปชี้แจงงบดุลผลดำเนินงานกองทุนหมู่บ้าน ไตรมาส 3</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant flex-grow">คณะกรรมการฝ่ายการเงินเปิดเผยใบสรุปรายรับรายจ่าย ปันผลประโยชน์ร้านค้าปลีก และการจัดสรรวงเงินกู้สามัญรอบถัดไป...</p>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="openModal(4)" class="text-primary hover:text-primary-container font-label-lg text-label-lg flex items-center gap-1">
+                            อ่านรายละเอียดเพิ่มเติม <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface dark:bg-surface-dim shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
+    <div class="flex justify-around items-center h-20 px-2 pb-safe">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="dashboard.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-md text-label-md mt-1">หน้าแรก</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="marketplace.html">
+            <span class="material-symbols-outlined">storefront</span>
+            <span class="font-label-md text-label-md mt-1">ตลาด</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="order.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-label-md text-label-md mt-1">คำสั่งซื้อ</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="notifications.html">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="font-label-md text-label-md mt-1">แจ้งเตือน</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="user_profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-md text-label-md mt-1">โปรไฟล์</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Detailed News Modal -->
+<div id="news-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+    <div class="relative bg-white rounded-3xl w-full max-w-2xl mx-margin-mobile p-6 max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col animate-[fadeIn_0.3s_ease-out]">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-on-surface-variant hover:bg-surface-container-high w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <div id="modal-content" class="space-y-4">
+            <!-- Dynamic Content Appends Here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mock Database
+    const newsData = {
+        1: {
+            title: "ขอเชิญร่วมงานบุญทอดกฐินสามัคคี ประจำปี 2569",
+            date: "25 ตุลาคม 2569",
+            location: "ศาลาการเปรียญและเต็นท์สนาม วัดชุมชนพัฒนา",
+            category: "กิจกรรมชุมชน",
+            image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=80",
+            body: `<p class="mb-4">ผู้ใหญ่บ้านและกลุ่มแม่บ้านรักความสามัคคี ขอเชิญประชาชนทุกครัวเรือนร่วมเป็นเจ้าภาพทอดกฐินสามัคคีเพื่อจัดหารายได้สมทบทุนจัดสรรระบบน้ำบริโภคและบูรณะหลังคาพระอุโบสถเก่าที่ทรุดโทม</p>
+                   <p class="mb-4"><strong>กำหนดการสำคัญ:</strong></p>
+                   <ul class="list-disc pl-5 mb-4 space-y-2">
+                       <li>เวลา 09:00 น. เริ่มพิธีสวดเจริญพระพุทธมนต์ฉลององค์กฐิน</li>
+                       <li>เวลา 11:30 น. ถวายภัตตาหารเพลแด่พระสงฆ์</li>
+                       <li>เวลา 13:00 น. เริ่มขบวนแห่องค์กฐินและพิธีถวายองค์กฐิน</li>
+                   </ul>
+                   <p class="mb-2">สำหรับประชาชนที่สนใจร่วมออกร้านทำบุญ หรือตั้งจุดจ่ายแจกน้ำดื่ม (โรงทาน) สามารถติดต่อแจ้งความประสงค์ได้ล่วงหน้าที่สำนักงานผู้ใหญ่บ้านก่อนวันที่ 22 ต.ค. นี้</p>`
+        },
+        2: {
+            title: "โครงการอบรมเกษตรอินทรีย์และระบบควบคุมน้ำอัจฉริยะ",
+            date: "28 ตุลาคม 2569",
+            location: "ศูนย์แบ่งปันและเรียนรู้เกษตรกรอเนกประสงค์",
+            category: "ข่าวประชาสัมพันธ์",
+            image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80",
+            body: `<p class="mb-4">โครงการพัฒนาทักษะวิถีชุมชน อบรมฟรีมีอาหารอาหารกลางวัน! คณะกรรมการเกษตรตำบลร่วมมือกับมหาวิทยาลัยเทคโนโลยีจัดหลักสูตรประยุกต์ใช้เทคโนโลยีกับการทำไร่สวนเกษตรอินทรีย์ยุควิถีปัญญาประดิษฐ์</p>
+                   <p class="mb-4"><strong>วิชาที่เปิดอบรมศึกษา:</strong></p>
+                   <ul class="list-disc pl-5 mb-4 space-y-2">
+                       <li>หลักสูตรการทำน้ำหมักและปุ๋ยอินทรีย์ทดแทนปุ๋ยเคมีที่ราคาสูงขึ้น</li>
+                       <li>เรียนรู้ภาคปฏิบัติการประกอบบอร์ดโซนอยวาล์วน้ำควบคุมด้วยแอปในมือถือ</li>
+                       <li>การวิเคราะห์ดินเบื้องต้นก่อนลงรอบปลูก</li>
+                   </ul>
+                   <p class="mb-2"><strong>ข้อกำหนด:</strong> เปิดรับสมัครเฉพาะเกษตรกรที่มีภูมิลำเนาในหมู่บ้านจำกัดเพียง 40 ท่านแรกเท่านั้น จะปิดรับทันทีที่ผู้สมัครเต็มจำนวนกรุณาสมัครเพื่อรักษาสิทธิ์ของท่าน</p>`
+        },
+        3: {
+            title: "หน่วยตรวจสุขภาพและฉีดวัคซีนสัตว์เลี้ยงฟรีในหมู่บ้าน",
+            date: "1 พฤศจิกายน 2569",
+            location: "ศาลาอเนกประสงค์ประชาอุ่นใจ (ตรงข้ามที่ทำการกู้ภัย)",
+            category: "แจ้งเตือนด่วน",
+            image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
+            body: `<p class="mb-4">แจ้งประชาสัมพันธ์ด่วนถึงเจ้าของสัตว์เลี้ยง (สุนัข แมว กระต่าย) โครงการจัดโดยปศุสัตว์อำเภอเพื่อป้องกันโรคพิษสุนัขบ้าที่อาจแพร่ระบาดช่วงผลัดใบเข้าฤดูหนาว</p>
+                   <p class="mb-4"><strong>สิ่งที่เตรียมมาลงทะเบียนประจักษ์:</strong></p>
+                   <ul class="list-disc pl-5 mb-4 space-y-2">
+                       <li>บัตรประจำตัวประชาชนจริงของเจ้าของ (เพื่อทำการลงทะเบียนบันทึกและลดจำนวนโควต้ายา)</li>
+                       <li>สมุดบันทึกประวัติวัคซีนประชากรหมาแมว (ถ้ามี)</li>
+                       <li>ขอให้สวมเชือกล่ามจูงหรือกรงถนอมป้องกันสัตว์เลี้ยงตื่นกลัว</li>
+                   </ul>
+                   <p class="mb-2"><strong>บริการที่ฟรี:</strong> ฉีดวัคซีนพิษสุนัขบ้า, ล้างหูตรวจช่องปากพยาธิ, รวมถึงหยอดยานอกประสงค์ป้องกันแผลเห็บหมัด</p>`
+        },
+        4: {
+            title: "สรุปชี้แจงงบดุลผลดำเนินงานกองทุนหมู่บ้าน ไตรมาส 3",
+            date: "24 ตุลาคม 2569",
+            location: "สำนักงานทำการกองทุนหมู่บ้านและสัจจะปลดหนี้",
+            category: "ข่าวประชาสัมพันธ์",
+            image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+            body: `<p class="mb-4">คณะกรรมการประเมินตรวจสอบบัญชีกองทุนพัฒนาสภาตำบลชวนสมาชิกทุกบ้านร่วมรับฟังชี้แจงบประมาณประจำไตรมาสที่ 3 เพื่อความโปร่งใสในโครงการธรรมาภิบาลชุมชน</p>
+                   <p class="mb-4"><strong>หัวใจสำคัญพิจารณาการแถลงรายบัญชี:</strong></p>
+                   <ul class="list-disc pl-5 mb-4 space-y-2">
+                       <li>สรุปรายรับจากการปันหุ้นร้านค้าประชารัฐและการออมรวม</li>
+                       <li>รายจ่ายส่วนจัดซื้อซ่อมแซมแผงโซล่าเซลล์ประปาและติดตั้งไฟถนนประทีปทางโค้ง</li>
+                       <li>สัญญากติกาการกู้รอบวิกฤตหน้าแล้งและหลักเกณฑ์การคำนวณเบี้ยใหม่</li>
+                   </ul>
+                   <p class="mb-2">สำหรับท่านที่ไม่สามารถเข้ารับฟังประชุม สามารถอ่านสมุดปิดประกาศใบแสดงงบดุลหลักที่บอร์ดประชามติหน้าที่ทำการชุมชนได้ตลอดกาลเวลานี้</p>`
+        }
+    };
+
+    // Search Filtering
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.news-card');
+        
+        cards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const desc = card.querySelector('p').textContent.toLowerCase();
+            
+            if (title.includes(query) || desc.includes(query)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // Filtering chips
+    function filterType(type, chip) {
+        // Active styling update
+        document.querySelectorAll('.category-chip').forEach(btn => {
+            btn.className = "category-chip flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-all";
+        });
+        chip.className = "category-chip flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-full font-label-lg text-label-lg whitespace-nowrap shadow-md active:scale-95 transition-all";
+
+        // Filter cards
+        const cards = document.querySelectorAll('.news-card');
+        cards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (type === 'all') {
+                card.style.display = 'flex';
+            } else if (type === 'news' && category === 'news') {
+                card.style.display = 'flex';
+            } else if (type === 'event' && category === 'event') {
+                card.style.display = 'flex';
+            } else if (type === 'announce' && category === 'announce') {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Modal Interaction
+    function openModal(id) {
+        const item = newsData[id];
+        if (!item) return;
+
+        const container = document.getElementById('modal-content');
+        container.innerHTML = `
+            <div class="h-60 -mx-6 -mt-6 relative overflow-hidden rounded-t-3xl">
+                <img src="${item.image}" class="w-full h-full object-cover"/>
+                <div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded-full text-label-sm font-label-md shadow-md">
+                    ${item.category}
+                </div>
+            </div>
+            <div class="pt-2">
+                <h2 class="font-headline-lg-mobile text-[22px] font-bold text-on-surface">${item.title}</h2>
+                <div class="flex flex-col gap-2 mt-4 p-4 bg-surface-container-low rounded-2xl text-on-surface-variant text-xs font-body-md border border-outline-variant/10">
+                    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">schedule</span> วันที่ลงประกาศ: ${item.date}</span>
+                    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">location_on</span> สถานที่: ${item.location}</span>
+                </div>
+                <div class="mt-6 text-on-surface-variant font-body-md leading-relaxed border-t border-outline-variant/20 pt-6">
+                    ${item.body}
+                </div>
+            </div>
+        `;
+
+        document.getElementById('news-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden'; // block outer scroll
+    }
+
+    function closeModal() {
+        document.getElementById('news-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+</script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,926 @@
+﻿<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ชุมชนมาร์เก็ต - หน้าแรก</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: "Be Vietnam Pro", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-header {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#edeeef",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffdcbe",
+                        "inverse-primary": "#88d982",
+                        "on-surface": "#191c1d",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb870",
+                        "on-tertiary-fixed-variant": "#0c5216",
+                        "primary-fixed": "#a3f69c",
+                        "outline": "#707a6c",
+                        "tertiary-container": "#3a7b39",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2e7d32",
+                        "on-primary-container": "#cbffc2",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "primary": "#0d631b",
+                        "on-tertiary-fixed": "#002203",
+                        "on-tertiary-container": "#c8ffbf",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#2c1600",
+                        "on-primary-fixed": "#002204",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#1f6223",
+                        "secondary": "#8b5000",
+                        "surface": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#005312",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed": "#acf4a4",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#1b6d24",
+                        "on-secondary-container": "#653900",
+                        "primary-fixed-dim": "#88d982",
+                        "tertiary-fixed-dim": "#91d78a",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#40493d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-container": "#ff9800",
+                        "outline-variant": "#bfcaba"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "display-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "title-lg": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface">
+<div class="pointer-events-none fixed inset-0 overflow-hidden">
+  <div class="absolute -left-20 top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl"></div>
+  <div class="absolute right-[-60px] top-40 h-64 w-64 rounded-full bg-secondary-container/15 blur-3xl"></div>
+  <div class="absolute bottom-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-tertiary/10 blur-3xl"></div>
+</div>
+<!-- Cart Drawer Overlay -->
+<div id="cart-overlay" class="fixed inset-0 bg-black/40 z-[60] hidden opacity-0 transition-opacity duration-300" onclick="closeCart()"></div>
+<!-- Cart Drawer Sheet -->
+<div id="cart-drawer" class="fixed bottom-0 left-0 right-0 z-[70] bg-white rounded-t-3xl shadow-2xl translate-y-full transition-transform duration-300 max-h-[85vh] flex flex-col">
+  <div class="flex items-center justify-between px-6 pt-5 pb-3 border-b border-gray-100">
+    <h2 class="font-bold text-xl text-on-surface">ตะกร้าสินค้า</h2>
+    <button onclick="closeCart()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-3"></div>
+  <div class="px-6 pb-8 pt-3 border-t border-gray-100 bg-white">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-on-surface-variant">รวมทั้งสิ้น</span>
+      <span id="cart-total" class="font-bold text-xl text-primary">฿0.00</span>
+    </div>
+    <button onclick="handleCheckout()" class="w-full py-4 bg-primary text-white rounded-2xl font-bold text-base active:scale-95 transition-transform">
+      ดำเนินการสั่งซื้อ
+    </button>
+  </div>
+</div>
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-32 left-1/2 -translate-x-1/2 z-[80] bg-gray-900 text-white text-sm font-semibold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap"></div>
+<!-- Payment Modal Overlay -->
+<div id="payment-overlay" class="fixed inset-0 bg-black/50 z-[90] hidden opacity-0 transition-opacity duration-300" onclick="closePaymentModal()"></div>
+<!-- Payment Modal Sheet -->
+<div id="payment-modal" class="fixed bottom-0 left-0 right-0 z-[100] bg-white rounded-t-3xl shadow-2xl translate-y-full transition-transform duration-300">
+  <div class="flex items-center justify-between px-6 pt-5 pb-3 border-b border-gray-100">
+    <h2 class="font-bold text-xl text-on-surface">เลือกวิธีชำระเงิน</h2>
+    <button onclick="closePaymentModal()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <div class="px-6 py-4">
+    <p class="text-sm text-on-surface-variant mb-1">รวมทั้งสิ้น</p>
+    <p id="payment-total" class="text-3xl font-bold text-primary mb-6">฿0.00</p>
+    <!-- COD Option -->
+    <button id="opt-cod" onclick="selectPayment('cod')" class="w-full flex items-center gap-4 p-4 rounded-2xl border-2 border-gray-200 mb-3 transition-all active:scale-95">
+      <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-amber-600 text-3xl">payments</span>
+      </div>
+      <div class="text-left">
+        <p class="font-bold text-on-surface">เก็บเงินปลายทาง</p>
+        <p class="text-sm text-on-surface-variant">ชำระเงินสดเมื่อของถึงมือ</p>
+      </div>
+      <span id="cod-check" class="material-symbols-outlined ml-auto text-primary hidden">check_circle</span>
+    </button>
+    <!-- PromptPay Option -->
+    <button id="opt-promptpay" onclick="selectPayment('promptpay')" class="w-full flex items-center gap-4 p-4 rounded-2xl border-2 border-gray-200 mb-6 transition-all active:scale-95">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-blue-600 text-3xl">qr_code_2</span>
+      </div>
+      <div class="text-left">
+        <p class="font-bold text-on-surface">PromptPay</p>
+        <p class="text-sm text-on-surface-variant">สแกน QR Code โอนเงินได้เลย</p>
+      </div>
+      <span id="promptpay-check" class="material-symbols-outlined ml-auto text-primary hidden">check_circle</span>
+    </button>
+    <!-- PromptPay QR Section (hidden until selected) -->
+    <div id="promptpay-qr" class="hidden mb-5 flex flex-col items-center bg-blue-50 rounded-2xl p-5">
+      <p class="text-sm text-blue-700 font-semibold mb-3">สแกน QR Code เพื่อชำระเงิน</p>
+      <div class="bg-white p-3 rounded-2xl shadow">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=PromptPay-0812345678" alt="PromptPay QR" class="w-44 h-44" />
+      </div>
+      <p class="text-xs text-blue-600 mt-3">พร้อมเพย์: 081-234-5678</p>
+    </div>
+    <button id="confirm-order-btn" onclick="confirmOrder()" disabled class="w-full py-4 bg-gray-300 text-gray-500 rounded-2xl font-bold text-base transition-all duration-200" style="cursor:not-allowed">
+      ยืนยันคำสั่งซื้อ
+    </button>
+  </div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 glass-header border-b border-white/20 shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl overflow-hidden border border-primary/15 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly Thai man in his late 40s, smiling warmly. He is wearing a clean, modern cotton shirt. The background is a soft-focus community garden with vibrant green foliage. The lighting is bright and natural, reflecting a trustworthy and accessible public service aesthetic with high clarity and a modern government feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLYXQEowW5YpTXD95OEdCZWkJ7oGSzN7-KBvqZmSfZNwEG1Sf2pFtnNTOegH2nkUE-VKT9IhyP55PCwPG4lpca_WlJ32z8dqMsHI-KPk5Cj-5QSlwgLtt6Og56TeTbqHJxj_sU7Y1xoiirVrGmzdDNPOvvvWS_HEljZjUhOUCjlhEro_EKR0r-AA2hRiSQvvcSX_7G29CCKasgeWAZ58PdW0a4ToM6XTu5rRm3UU7ZtPWJUpRZzsNScWIktRSSkznbwf-Zg3qYtkeD"/>
+</div>
+<div>
+<p class="text-[11px] uppercase tracking-[0.22em] text-on-surface-variant">Community Market</p>
+<h1 class="font-bold text-primary text-[20px] leading-none">คุณสมชาย</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button id="cart-button" onclick="openCart()" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200 text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span id="cart-count" class="hidden absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-error text-[10px] font-semibold text-white flex items-center justify-center">0</span>
+</button>
+</div>
+</div>
+</header>
+<main class="relative z-10 mx-auto max-w-7xl space-y-8 px-margin-mobile pt-20 pb-32 md:px-margin-desktop">
+<!-- Search Bar Section -->
+<section class="mt-4">
+<div class="relative flex items-center gap-3">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input id="search-input" class="h-12 w-full rounded-2xl border border-white/40 bg-white/90 pl-12 pr-4 text-body-md shadow-sm outline-none ring-0 transition-all focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10" placeholder="ค้นหาสินค้า ร้านค้า หรือบริการในชุมชน..." type="text"/>
+</div>
+<button class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-on-primary shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</section>
+<!-- Promotion Banner -->
+<section class="overflow-hidden rounded-[32px] border border-white/45 bg-white/70 shadow-[0_24px_64px_rgba(15,23,42,0.10)] backdrop-blur-xl">
+<div class="grid gap-0 lg:grid-cols-[1.35fr_0.9fr]">
+<div class="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(203,255,194,0.95),_rgba(46,125,50,0.97)_45%,_rgba(13,99,27,1)_100%)] px-6 py-7 text-white sm:px-8">
+<div class="absolute right-0 top-0 h-36 w-36 rounded-full bg-white/10 blur-2xl"></div>
+<div class="relative">
+<div class="flex flex-wrap gap-2">
+<span class="rounded-full border border-white/15 bg-white/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/82">Platform Overview</span>
+<span class="rounded-full bg-secondary-container px-3 py-1 text-[12px] font-semibold text-on-secondary-container">พร้อมใช้งานบนมือถือ</span>
+</div>
+<h2 class="mt-4 max-w-xl text-[30px] font-extrabold leading-[1.15] sm:text-[36px]">ศูนย์รวมการซื้อขายและบริการของชุมชนในหน้าจอเดียว</h2>
+<p class="mt-3 max-w-2xl text-[15px] leading-7 text-white/84">เริ่มจากตลาด ร้านอาหาร หรือบริการในพื้นที่ได้ทันที พร้อมติดตามคำสั่งซื้อและข่าวชุมชนโดยไม่ต้องสลับหลายระบบ</p>
+<div class="mt-6 flex flex-wrap gap-3">
+<a href="marketplace.html" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-primary shadow-sm transition-transform active:scale-95">
+เริ่มที่ตลาดชุมชน
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a href="order.html" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-transform active:scale-95">
+ดูคำสั่งซื้อ
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</a>
+</div>
+</div>
+</div>
+<div class="grid gap-3 bg-white/88 p-5 sm:grid-cols-2 lg:grid-cols-1 lg:p-6">
+  <div class="rounded-3xl border border-outline-variant/20 bg-surface-container-lowest p-5 shadow-sm">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-on-surface-variant">ทำงานไว</p>
+    <p class="mt-2 text-[28px] font-extrabold text-primary">15 นาที</p>
+    <p class="mt-2 text-sm leading-6 text-on-surface-variant">เหมาะกับการสั่งของสด อาหาร และบริการใกล้บ้านที่ต้องการความรวดเร็ว</p>
+  </div>
+  <div class="rounded-3xl border border-outline-variant/20 bg-surface-container-low p-5 shadow-sm">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-on-surface-variant">เส้นทางลัด</p>
+    <div class="mt-3 grid grid-cols-2 gap-3">
+      <a href="marketplace.html" class="rounded-2xl bg-white p-3 text-sm font-semibold text-on-surface shadow-sm transition-all hover:-translate-y-0.5">ตลาด</a>
+      <a href="restaurant.html" class="rounded-2xl bg-white p-3 text-sm font-semibold text-on-surface shadow-sm transition-all hover:-translate-y-0.5">อาหาร</a>
+      <a href="local.html" class="rounded-2xl bg-white p-3 text-sm font-semibold text-on-surface shadow-sm transition-all hover:-translate-y-0.5">บริการ</a>
+      <a href="news.html" class="rounded-2xl bg-white p-3 text-sm font-semibold text-on-surface shadow-sm transition-all hover:-translate-y-0.5">ข่าว</a>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- Primary Menu -->
+<section>
+<div class="mb-4 flex items-end justify-between gap-3">
+<div>
+<p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">Quick Access</p>
+<h3 class="mt-2 font-title-lg text-title-lg text-on-surface">งานหลักที่คนใช้บ่อยที่สุด</h3>
+<p class="mt-1 text-sm text-on-surface-variant">คัดเมนูที่ควรอยู่หน้าแรกจริง ๆ ให้กดครั้งเดียวแล้วไปทำงานต่อได้เลย</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<a href="marketplace.html" class="rounded-[28px] border border-outline-variant/20 bg-white p-5 shadow-sm active:scale-[0.98] transition-all hover:-translate-y-1 hover:shadow-lg">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-container text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined text-3xl">storefront</span>
+</div>
+<h4 class="mt-4 text-[16px] font-bold text-on-surface">ตลาดชุมชน</h4>
+<p class="mt-1 text-[13px] leading-5 text-on-surface-variant">ซื้อของสด ของใช้ และสินค้าแนะนำจากร้านในพื้นที่</p>
+<div class="mt-5 inline-flex items-center gap-1 text-[12px] font-semibold text-primary">เปิดหน้าตลาด <span class="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+</a>
+<a href="restaurant.html" class="rounded-[28px] border border-outline-variant/20 bg-white p-5 shadow-sm active:scale-[0.98] transition-all hover:-translate-y-1 hover:shadow-lg">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-3xl">restaurant</span>
+</div>
+<h4 class="mt-4 text-[16px] font-bold text-on-surface">ร้านอาหาร</h4>
+<p class="mt-1 text-[13px] leading-5 text-on-surface-variant">สั่งอาหารในชุมชนได้เร็ว พร้อมติดตามคำสั่งซื้อทันที</p>
+<div class="mt-5 inline-flex items-center gap-1 text-[12px] font-semibold text-primary">ดูร้านอาหาร <span class="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+</a>
+<a href="local.html" class="rounded-[28px] border border-outline-variant/20 bg-white p-5 shadow-sm active:scale-[0.98] transition-all hover:-translate-y-1 hover:shadow-lg">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-container-high text-primary shadow-sm">
+<span class="material-symbols-outlined text-3xl">build</span>
+</div>
+<h4 class="mt-4 text-[16px] font-bold text-on-surface">บริการในพื้นที่</h4>
+<p class="mt-1 text-[13px] leading-5 text-on-surface-variant">หาช่าง รถรับจ้าง และบริการใกล้บ้านในหน้ารวมเดียว</p>
+<div class="mt-5 inline-flex items-center gap-1 text-[12px] font-semibold text-primary">ค้นหาบริการ <span class="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+</a>
+<a href="agriculture.html" class="rounded-[28px] border border-outline-variant/20 bg-white p-5 shadow-sm active:scale-[0.98] transition-all hover:-translate-y-1 hover:shadow-lg">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-tertiary-container text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-3xl">potted_plant</span>
+</div>
+<h4 class="mt-4 text-[16px] font-bold text-on-surface">ผลผลิตเกษตร</h4>
+<p class="mt-1 text-[13px] leading-5 text-on-surface-variant">ดูราคารับซื้อ ผลผลิตตามฤดูกาล และข้อมูลเกษตรสำคัญ</p>
+<div class="mt-5 inline-flex items-center gap-1 text-[12px] font-semibold text-primary">ดูข้อมูลเกษตร <span class="material-symbols-outlined text-[16px]">arrow_forward</span></div>
+</a>
+</div>
+</section>
+
+<!-- Secondary Menu -->
+<section class="px-margin-mobile mt-8">
+<div class="mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">เครื่องมือเพิ่มเติม</h3>
+<p class="mt-1 text-sm text-on-surface-variant">เมนูรองสำหรับติดตามข่าวสาร บริการเสริม และเครื่องมือช่วยเหลือในชุมชน</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<a href="news.html" class="flex items-center gap-4 rounded-2xl bg-white p-4 border border-outline-variant/20 shadow-sm active:scale-[0.98] transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-[24px]">newspaper</span>
+</div>
+<div>
+<p class="font-bold text-[14px] text-on-surface">ข่าวชุมชน</p>
+<p class="text-[12px] text-on-surface-variant">ประกาศและกิจกรรมล่าสุด</p>
+</div>
+</a>
+<a href="report.html" class="flex items-center gap-4 rounded-2xl bg-white p-4 border border-outline-variant/20 shadow-sm active:scale-[0.98] transition-all">
+<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-[24px]">campaign</span>
+</div>
+<div>
+<p class="font-bold text-[14px] text-on-surface">ร้องเรียน</p>
+<p class="text-[12px] text-on-surface-variant">แจ้งปัญหาในชุมชน</p>
+</div>
+</a>
+</div>
+</section>
+
+<!-- Community Tools -->
+<section class="px-margin-mobile mt-8">
+    <div class="mb-4">
+        <h3 class="font-title-lg text-title-lg text-on-surface">บริการเสริมของชุมชน</h3>
+        <p class="mt-1 text-sm text-on-surface-variant">รวมงานที่ใช้ไม่บ่อยแต่สำคัญ เช่น ยืมอุปกรณ์หรือรวมกลุ่มซื้อ</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+        <a href="borrow.html" class="flex items-center gap-4 p-4 bg-white border border-outline-variant/20 rounded-2xl shadow-sm group active:scale-95 transition-all hover:shadow-md">
+            <div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-xl flex items-center justify-center flex-shrink-0 group-active:scale-90 transition-transform">
+                <span class="material-symbols-outlined text-2xl">swap_horiz</span>
+            </div>
+            <div>
+                <p class="font-bold text-[14px] text-on-surface">ยืม-คืนของ</p>
+                <p class="text-[11px] text-on-surface-variant">แบ่งปันกัน ลดค่าใช้จ่าย</p>
+            </div>
+        </a>
+        <a href="groupbuy.html" class="flex items-center gap-4 p-4 bg-white border border-outline-variant/20 rounded-2xl shadow-sm group active:scale-95 transition-all hover:shadow-md">
+            <div class="w-12 h-12 bg-secondary-container/50 text-secondary rounded-xl flex items-center justify-center flex-shrink-0 group-active:scale-90 transition-transform">
+                <span class="material-symbols-outlined text-2xl">people</span>
+            </div>
+            <div>
+                <p class="font-bold text-[14px] text-on-surface">กลุ่มซื้อ</p>
+                <p class="text-[11px] text-on-surface-variant">รวมคนได้ราคาส่ง</p>
+            </div>
+        </a>
+    </div>
+</section>
+<!-- สินค้าขายดี (Horizontal Scroll) -->
+<section class="mt-10">
+<div class="px-margin-mobile flex items-center justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">สินค้าขายดี</h3>
+<a class="text-primary font-label-lg text-label-lg flex items-center gap-1" href="marketplace.html">ดูทั้งหมด <span class="material-symbols-outlined text-sm">arrow_forward_ios</span></a>
+</div>
+<div id="products-list" class="flex gap-4 overflow-x-auto no-scrollbar px-margin-mobile"></div>
+</section>
+<!-- ร้านแนะนำ (Horizontal Scroll) -->
+<section class="mt-10">
+<div class="px-margin-mobile mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface">ร้านแนะนำ</h3>
+</div>
+<div id="shops-list" class="flex gap-4 overflow-x-auto no-scrollbar px-margin-mobile"></div>
+</section>
+<!-- กิจกรรมชุมชน -->
+<section class="mt-10 px-margin-mobile mb-4">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4">กิจกรรมชุมชน</h3>
+<div id="events-list" class="space-y-4"></div>
+</section>
+</main>
+<!-- Floating Cart Button (ปุ่มตะกร้าสินค้าลอยตัวด้านขวาล่าง) -->
+<button id="floating-cart" onclick="openCart()" class="fixed bottom-24 right-6 z-40 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform flex-col">
+    <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+    <span id="floating-cart-count" class="absolute -top-2 -right-2 w-6 h-6 bg-error text-white rounded-full flex items-center justify-center text-xs font-bold hidden">0</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface dark:bg-surface-dim shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+<div class="flex justify-around items-center h-20 px-2 pb-safe">
+<!-- หน้าแรก (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="dashboard.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">หน้าแรก</span>
+</a>
+<!-- ตลาด -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform" href="marketplace.html">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-md text-label-md">ตลาด</span>
+</a>
+<!-- คำสั่งซื้อ -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform" href="order.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">คำสั่งซื้อ</span>
+</a>
+<!-- แจ้งเตือน -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform relative" href="notifications.html">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">แจ้งเตือน</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<!-- โปรไฟล์ -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform" href="user_profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">โปรไฟล์</span>
+</a>
+</div>
+</nav>
+<script>
+        // ===== SUPABASE CONFIG =====
+        const SUPABASE_URL = 'https://aricpaguddwrgrapizii.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFyaWNwYWd1ZGR3cmdyYXBpemlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NTI3NzEsImV4cCI6MjA5OTIyODc3MX0.9owrIhDAE9akWQ4oV1OW30uspoZdi66OvFQluG12wYY';
+        const fallbackProducts = [
+            { id: 1, name: 'มะม่วงน้ำดอกไม้', price: 85, seller: 'สวนสมหวัง', image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80', category: 'ผลไม้' },
+            { id: 2, name: 'น้ำผึ้งป่าเดือนห้า', price: 220, seller: 'ครัวแม่สำรวย', image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80', category: 'อาหาร' },
+            { id: 3, name: 'ข้าวหอมมะลิ 5 กก.', price: 195, seller: 'สหกรณ์การเกษตร', image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80', category: 'อาหาร' }
+        ];
+        const fallbackShops = [
+            { id: 1, name: 'ครัวแม่สำรวย', rating: 4.8, image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80', description: 'ร้านอาหารท้องถิ่น' },
+            { id: 2, name: 'สวนสมหวัง', rating: 4.9, image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80', description: 'ผลผลิตเกษตรคุณภาพ' },
+            { id: 3, name: 'ช่างไม้ชุมชน', rating: 4.7, image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80', description: 'งานฝีมือและของ handmade' }
+        ];
+        const fallbackEvents = [
+            { id: 1, title: 'เวิร์กช็อปปลูกผักออร์แกนิกแบบคนเมือง', date: '25 ต.ค. นี้', badge: 'อบรมเกษตรกร', badgeClass: 'text-primary bg-primary-container/20', image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80', buttonText: 'สนใจเข้าร่วม' },
+            { id: 2, title: 'งานวัดประจำปีและตลาดประชารัฐ', date: '1-3 พ.ย. นี้', badge: 'เทศกาลชุมชน', badgeClass: 'text-secondary bg-secondary-container/20', image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80', buttonText: 'รายละเอียดเพิ่มเติม' }
+        ];
+        const state = { products: [], shops: [], events: [], cart: [] };
+        const productContainer = document.getElementById('products-list');
+        const shopContainer = document.getElementById('shops-list');
+        const eventContainer = document.getElementById('events-list');
+        const searchInput = document.getElementById('search-input');
+        const cartCount = document.getElementById('cart-count');
+        const floatingCartCount = document.getElementById('floating-cart-count');
+        const floatingCartBtn = document.getElementById('floating-cart');
+
+        function syncCartState() {
+            const sharedState = window.CommunityState ? window.CommunityState.getState() : { cart: [] };
+            state.cart = sharedState.cart.flatMap(item => Array.from({ length: item.quantity || 1 }, () => ({
+                id: item.id,
+                name: item.name,
+                price: Number(item.price) || 0,
+                seller: item.seller,
+                image: item.image,
+                category: item.category
+            })));
+        }
+
+        function setCartCount() {
+            syncCartState();
+            const total = window.CommunityState ? window.CommunityState.cartCount() : state.cart.length;
+            if (cartCount) {
+                cartCount.textContent = total;
+                cartCount.classList.toggle('hidden', total === 0);
+            }
+            if (floatingCartCount) {
+                floatingCartCount.textContent = total;
+                floatingCartCount.classList.toggle('hidden', total === 0);
+            }
+        }
+
+        function saveCart() {
+            setCartCount();
+        }
+
+        function addToCart(product) {
+            console.log('[addToCart]', product);
+            if (window.CommunityState) {
+                window.CommunityState.addToCart(product);
+            }
+            syncCartState();
+            saveCart();
+        }
+
+        function normalizeProduct(product) {
+            return {
+                id: product.id || product.product_id || Math.random().toString(36).slice(2),
+                name: product.name || product.product_name || product.title || 'สินค้าใหม่',
+                price: Number(product.price || product.unit_price || product.amount || 0),
+                seller: product.seller || product.shop_name || product.vendor || product.store_name || 'ชุมชน',
+                image: product.image_url || product.image || product.img || product.photo_url || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
+                category: product.category || product.type || 'สินค้า'
+            };
+        }
+
+        function normalizeShop(shop) {
+            return {
+                id: shop.id || shop.shop_id || Math.random().toString(36).slice(2),
+                name: shop.name || shop.shop_name || shop.title || 'ร้านชุมชน',
+                rating: Number(shop.rating || shop.score || 4.8),
+                image: shop.image_url || shop.image || shop.img || shop.photo_url || 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+                description: shop.description || shop.detail || 'ร้านค้าชุมชนที่พร้อมให้บริการ'
+            };
+        }
+
+        function normalizeEvent(event) {
+            return {
+                id: event.id || event.event_id || Math.random().toString(36).slice(2),
+                title: event.title || event.name || 'กิจกรรมชุมชน',
+                date: event.date || event.schedule || 'เร็ว ๆ นี้',
+                badge: event.badge || event.category || 'กิจกรรมชุมชน',
+                badgeClass: event.badgeClass || 'text-primary bg-primary-container/20',
+                image: event.image_url || event.image || event.img || event.photo_url || 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80',
+                buttonText: event.buttonText || 'รายละเอียดเพิ่มเติม'
+            };
+        }
+
+        async function fetchFromSupabase(candidates, select) {
+            for (const table of candidates) {
+                try {
+                    const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=${select}`, {
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (Array.isArray(data) && data.length) {
+                            return data;
+                        }
+                    }
+                } catch (error) {
+                    console.warn(`Unable to load ${table}`, error);
+                }
+            }
+            return null;
+        }
+
+        function renderProducts(items) {
+            console.log('[renderProducts] called with items:', items);
+            if (!productContainer) return;
+            if (!items.length) {
+                productContainer.innerHTML = '<div class="w-full rounded-2xl border border-dashed border-outline/30 bg-surface-container-low p-4 text-sm text-on-surface-variant">ยังไม่มีข้อมูลสินค้าในขณะนี้</div>';
+                return;
+            }
+
+            productContainer.innerHTML = items.map(product => `
+                <div class="min-w-[160px] bg-white rounded-2xl shadow-sm border border-outline/5 overflow-hidden active:scale-95 transition-transform duration-200">
+                    <div class="h-32 w-full relative">
+                        <img class="w-full h-full object-cover" src="${product.image}" alt="${product.name}" />
+                    </div>
+                    <div class="p-3">
+                        <p class="font-label-lg text-label-lg text-on-surface line-clamp-1">${product.name}</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">${product.seller}</p>
+                        <div class="mt-2 flex items-center justify-between">
+                            <span class="text-primary font-bold text-label-lg">฿${product.price.toFixed(2)}</span>
+                            <button data-add-product='${product.id}' class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            productContainer.querySelectorAll('[data-add-product]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.getAttribute('data-add-product');
+                    const product = state.products.find(item => String(item.id) === String(id));
+                    if (product) {
+                        addToCart(product);
+                        button.innerHTML = '<span class="material-symbols-outlined text-sm">check</span>';
+                        setTimeout(() => { button.innerHTML = '<span class="material-symbols-outlined text-sm">add</span>'; }, 800);
+                    } else {
+                        console.warn('Product not found:', id, state.products);
+                    }
+                });
+            });
+        }
+
+        function renderShops(items) {
+            if (!shopContainer) return;
+            if (!items.length) {
+                shopContainer.innerHTML = '<div class="w-full rounded-2xl border border-dashed border-outline/30 bg-surface-container-low p-4 text-sm text-on-surface-variant">ยังไม่มีข้อมูลร้านค้าในขณะนี้</div>';
+                return;
+            }
+
+            shopContainer.innerHTML = items.map(shop => `
+                <div class="min-w-[120px] flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-md mb-2 relative">
+                        <img class="w-full h-full object-cover" src="${shop.image}" alt="${shop.name}" />
+                    </div>
+                    <span class="text-label-lg font-label-lg text-on-surface text-center">${shop.name}</span>
+                    <span class="text-label-md text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">star</span> ${shop.rating.toFixed(1)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderEvents(items) {
+            if (!eventContainer) return;
+            if (!items.length) {
+                eventContainer.innerHTML = '<div class="w-full rounded-2xl border border-dashed border-outline/30 bg-surface-container-low p-4 text-sm text-on-surface-variant">ยังไม่มีข้อมูลกิจกรรมในขณะนี้</div>';
+                return;
+            }
+
+            eventContainer.innerHTML = items.map(event => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline/5 flex">
+                    <div class="w-1/3">
+                        <img class="w-full h-full object-cover" src="${event.image}" alt="${event.title}" />
+                    </div>
+                    <div class="w-2/3 p-4">
+                        <span class="${event.badgeClass} font-label-md text-label-md px-2 py-0.5 rounded-full">${event.badge}</span>
+                        <h4 class="font-label-lg text-label-lg text-on-surface mt-1 line-clamp-1">${event.title}</h4>
+                        <p class="text-label-md text-on-surface-variant mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-xs">calendar_today</span> ${event.date}</p>
+                        <button class="mt-3 w-full py-2 bg-surface-container-high rounded-xl font-label-lg text-label-lg text-primary active:bg-primary-container transition-colors">${event.buttonText}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applySearch() {
+            const term = searchInput.value.toLowerCase();
+            const filtered = state.products.filter(product => `${product.name} ${product.seller} ${product.category}`.toLowerCase().includes(term));
+            renderProducts(filtered);
+        }
+
+        async function loadDashboardData() {
+            if (productContainer) productContainer.innerHTML = '<div class="w-full rounded-2xl border border-dashed border-outline/30 bg-surface-container-low p-4 text-sm text-on-surface-variant">กำลังโหลดข้อมูลจาก Supabase…</div>';
+            if (shopContainer) shopContainer.innerHTML = '<div class="w-full rounded-2xl border border-dashed border-outline/30 bg-surface-container-low p-4 text-sm text-on-surface-variant">กำลังโหลดข้อมูลจาก Supabase…</div>';
+            if (eventContainer) eventContainer.innerHTML = '<div class="w-full rounded-2xl border border-dashed border-outline/30 bg-surface-container-low p-4 text-sm text-on-surface-variant">กำลังโหลดข้อมูลจาก Supabase…</div>';
+
+            const [productsData, shopsData, eventsData] = await Promise.all([
+                fetchFromSupabase(['products', 'market_items', 'items'], 'id,name,price,image_url,description,shop_name,category'),
+                fetchFromSupabase(['shops', 'vendors', 'stores'], 'id,name,image_url,rating,description'),
+                fetchFromSupabase(['community_events', 'events', 'promotions'], 'id,title,name,date,image_url,badge,buttonText,category')
+            ]);
+
+            state.products = (productsData ? productsData.map(normalizeProduct) : fallbackProducts);
+            state.shops = (shopsData ? shopsData.map(normalizeShop) : fallbackShops);
+            state.events = (eventsData ? eventsData.map(normalizeEvent) : fallbackEvents);
+
+            renderProducts(state.products);
+            renderShops(state.shops);
+            renderEvents(state.events);
+            setCartCount();
+        }
+
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            el.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+
+        let banner = document.querySelector('.group');
+        window.addEventListener('scroll', () => {
+            let value = window.scrollY;
+            if (banner) {
+                banner.style.transform = `translateY(${value * 0.05}px)`;
+            }
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applySearch);
+        }
+
+        document.addEventListener('community:ready', () => {
+            syncCartState();
+            setCartCount();
+        });
+
+        setCartCount();
+        loadDashboardData();
+
+        // ===== CART DRAWER =====
+        function openCart() {
+            renderCartDrawer();
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+                drawer.classList.remove('translate-y-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('opacity-0');
+            drawer.classList.add('translate-y-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            if (!container) return;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-on-surface-variant">
+                        <span class="material-symbols-outlined text-6xl mb-3 opacity-30">shopping_cart</span>
+                        <p class="font-body-md text-body-md">ตะกร้าสินค้าว่าง</p>
+                        <p class="font-label-md text-label-md mt-1">เพิ่มสินค้าเพื่อเริ่มสั่งซื้อ</p>
+                    </div>`;
+                if (totalEl) totalEl.textContent = '฿0.00';
+                return;
+            }
+
+            // Group by id + count
+            const grouped = {};
+            state.cart.forEach(item => {
+                const key = String(item.id);
+                if (grouped[key]) {
+                    grouped[key].qty++;
+                } else {
+                    grouped[key] = { ...item, qty: 1 };
+                }
+            });
+
+            container.innerHTML = Object.values(grouped).map(item => `
+                <div class="flex items-center gap-3 bg-surface-container-low rounded-2xl p-3">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" />
+                    <div class="flex-1 min-w-0">
+                        <p class="font-label-lg text-label-lg text-on-surface line-clamp-1">${item.name}</p>
+                        <p class="font-label-md text-label-md text-on-surface-variant">${item.seller}</p>
+                        <p class="font-bold text-primary mt-1">฿${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="adjustCartItem('${item.id}', -1)" class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center active:scale-90 transition-transform">
+                                <span class="material-symbols-outlined text-sm">remove</span>
+                            </button>
+                            <span class="font-bold text-on-surface w-5 text-center">${item.qty}</span>
+                            <button onclick="adjustCartItem('${item.id}', 1)" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center active:scale-90 transition-transform">
+                                <span class="material-symbols-outlined text-sm">add</span>
+                            </button>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="text-error font-label-md text-label-md flex items-center gap-0.5">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = window.CommunityState ? window.CommunityState.orderTotal() : state.cart.reduce((sum, item) => sum + item.price, 0);
+            if (totalEl) totalEl.textContent = `฿${total.toFixed(2)}`;
+        }
+
+        function adjustCartItem(id, delta) {
+            if (delta > 0) {
+                const product = state.products.find(p => String(p.id) === String(id));
+                if (product && window.CommunityState) {
+                    window.CommunityState.addToCart(product);
+                    syncCartState();
+                    saveCart();
+                    renderCartDrawer();
+                }
+            } else {
+                if (window.CommunityState) {
+                    const grouped = window.CommunityState.getState().cart.find(item => String(item.id) === String(id));
+                    if (grouped) {
+                        if ((grouped.quantity || 1) <= 1) {
+                            window.CommunityState.removeFromCart(id);
+                        } else {
+                            window.CommunityState.updateCartQuantity(id, grouped.quantity - 1);
+                        }
+                        syncCartState();
+                        saveCart();
+                        renderCartDrawer();
+                    }
+                }
+            }
+        }
+
+        function removeFromCart(id) {
+            if (window.CommunityState) {
+                window.CommunityState.removeFromCart(id);
+            }
+            syncCartState();
+            saveCart();
+            renderCartDrawer();
+            showToast('นำสินค้าออกจากตะกร้าแล้ว');
+        }
+
+        let _selectedPayment = null;
+
+        function handleCheckout() {
+            if (state.cart.length === 0) return;
+            openPaymentModal();
+        }
+
+        function openPaymentModal() {
+            const total = window.CommunityState ? window.CommunityState.orderTotal() : state.cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('payment-total').textContent = `฿${total.toFixed(2)}`;
+            // Reset selection
+            _selectedPayment = null;
+            ['opt-cod','opt-promptpay'].forEach(id => {
+                document.getElementById(id).classList.remove('border-primary','bg-primary/5');
+                document.getElementById(id).classList.add('border-gray-200');
+            });
+            document.getElementById('cod-check').classList.add('hidden');
+            document.getElementById('promptpay-check').classList.add('hidden');
+            document.getElementById('promptpay-qr').classList.add('hidden');
+            const btn = document.getElementById('confirm-order-btn');
+            btn.disabled = true;
+            btn.className = 'w-full py-4 bg-gray-300 text-gray-500 rounded-2xl font-bold text-base transition-all duration-200';
+            btn.style.cursor = 'not-allowed';
+
+            const overlay = document.getElementById('payment-overlay');
+            const modal = document.getElementById('payment-modal');
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+                modal.classList.remove('translate-y-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            const overlay = document.getElementById('payment-overlay');
+            const modal = document.getElementById('payment-modal');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('opacity-0');
+            modal.classList.add('translate-y-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function selectPayment(method) {
+            _selectedPayment = method;
+            // Highlight selected
+            ['opt-cod','opt-promptpay'].forEach(id => {
+                document.getElementById(id).classList.remove('border-primary','bg-primary/5');
+                document.getElementById(id).classList.add('border-gray-200');
+            });
+            document.getElementById('cod-check').classList.add('hidden');
+            document.getElementById('promptpay-check').classList.add('hidden');
+
+            const selectedId = method === 'cod' ? 'opt-cod' : 'opt-promptpay';
+            const checkId  = method === 'cod' ? 'cod-check' : 'promptpay-check';
+            document.getElementById(selectedId).classList.add('border-primary','bg-primary/5');
+            document.getElementById(selectedId).classList.remove('border-gray-200');
+            document.getElementById(checkId).classList.remove('hidden');
+
+            // Show/hide QR
+            document.getElementById('promptpay-qr').classList.toggle('hidden', method !== 'promptpay');
+
+            // Enable confirm button
+            const btn = document.getElementById('confirm-order-btn');
+            btn.disabled = false;
+            btn.className = 'w-full py-4 bg-primary text-white rounded-2xl font-bold text-base transition-all duration-200 active:scale-95';
+            btn.style.cursor = 'pointer';
+        }
+
+        function confirmOrder() {
+            if (!_selectedPayment) return;
+            const method = _selectedPayment === 'cod' ? 'เก็บเงินปลายทาง' : 'PromptPay';
+            closePaymentModal();
+            setTimeout(() => {
+                const order = window.CommunityState ? window.CommunityState.placeOrder(_selectedPayment) : null;
+                if (!order) return;
+                syncCartState();
+                saveCart();
+                showToast(`✅ สั่งซื้อสำเร็จ! ชำระด้วย ${method}`);
+            }, 350);
+        }
+
+        // ===== TOAST =====
+        let _toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(_toastTimer);
+            _toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+    </script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body></html>
+
+
+

@@ -1,0 +1,378 @@
+﻿<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop Dashboard - ชุมชนมาร์เก็ต</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Be+Vietnam+Pro', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#edeeef",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#693c00",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#ffdcbe",
+                      "inverse-primary": "#88d982",
+                      "on-surface": "#191c1d",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb870",
+                      "on-tertiary-fixed-variant": "#0c5216",
+                      "primary-fixed": "#a3f69c",
+                      "outline": "#707a6c",
+                      "tertiary-container": "#3a7b39",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#2e7d32",
+                      "on-primary-container": "#cbffc2",
+                      "surface-container-high": "#e7e8e9",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "primary": "#0d631b",
+                      "on-tertiary-fixed": "#002203",
+                      "on-tertiary-container": "#c8ffbf",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#2c1600",
+                      "on-primary-fixed": "#002204",
+                      "surface-variant": "#e1e3e4",
+                      "tertiary": "#1f6223",
+                      "secondary": "#8b5000",
+                      "surface": "#f8f9fa",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#005312",
+                      "surface-dim": "#d9dadb",
+                      "tertiary-fixed": "#acf4a4",
+                      "background": "#f8f9fa",
+                      "surface-tint": "#1b6d24",
+                      "on-secondary-container": "#653900",
+                      "primary-fixed-dim": "#88d982",
+                      "tertiary-fixed-dim": "#91d78a",
+                      "surface-bright": "#f8f9fa",
+                      "on-surface-variant": "#40493d",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-container-highest": "#e1e3e4",
+                      "secondary-container": "#ff9800",
+                      "outline-variant": "#bfcaba"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "label-lg": ["beVietnamPro"],
+                      "headline-lg": ["beVietnamPro"],
+                      "body-md": ["beVietnamPro"],
+                      "display-lg": ["beVietnamPro"],
+                      "body-lg": ["beVietnamPro"],
+                      "headline-lg-mobile": ["beVietnamPro"],
+                      "title-lg": ["beVietnamPro"],
+                      "label-md": ["beVietnamPro"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-white/20 shadow-sm flex items-center justify-between px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<a href="user_profile.html" class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary block">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a cheerful Thai community shop owner in their 40s, wearing a clean green apron. The background is a softly blurred modern local grocery store with fresh organic produce. The lighting is bright and natural, conveying trust and hospitality in a modern government community market setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNpmRh7p3awJ8Wf2MtTxyE8kaHylBU5i-3CVTcId8ieXwn-4ZT0K1vJ4DAOGimosbvno8sGeGNEylbuNuIptbljWRK8hGQb_FVcXvjIgjiJpGDKefVvyzncZUy3FSKpqLi_yppSeepRWMTuWzsbM7v7C4qztoLsV72ZalDo3oRPIREe_K_SLyk7aaJb9WBv-UsWD4dGQ-3e09-5nov6X3wmirOdM_GEIBSA72KhForjpqdEfazgUl8UXYZifeaXXdr5pOfK3movIkn"/>
+</a>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">ชุมชนมาร์เก็ต</h1>
+</div>
+<div class="flex items-center gap-4">
+<a href="cart.html" class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors active:scale-95 duration-200 flex items-center justify-center font-normal">
+                shopping_cart
+            </a>
+</div>
+</header>
+<main class="mt-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto space-y-6">
+<!-- Welcome & Today's Summary Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Revenue Card -->
+<div class="md:col-span-2 bg-primary-container text-on-primary-container p-6 rounded-xl shadow-sm flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<p class="font-label-lg text-label-lg opacity-80 mb-1">ยอดขายวันนี้</p>
+<h2 class="font-display-lg text-display-lg font-bold">฿1,200</h2>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm bg-on-primary-container/20 p-1 rounded-full">trending_up</span>
+<p class="font-label-md text-label-md">+12% จากเมื่อวาน</p>
+</div>
+</div>
+<div class="absolute right-[-20px] bottom-[-20px] opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+<!-- Monthly Sales -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30 flex flex-col justify-center">
+<p class="font-label-lg text-label-lg text-on-surface-variant mb-1">ยอดขายรายเดือน</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">฿45,000</h2>
+<div class="mt-4 w-full bg-surface-container-lowest rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 75%;"></div>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 text-right">75% ของเป้าหมาย</p>
+</div>
+</section>
+<!-- Order Management Grid -->
+<section class="grid grid-cols-2 md:grid-cols-2 gap-4">
+<div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-error hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-error group-hover:scale-110 transition-transform">pending_actions</span>
+<span class="bg-error text-white text-xs font-bold px-2 py-1 rounded-full">5</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">ออเดอร์ใหม่</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">รอดำเนินการ</p>
+</div>
+<div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-secondary hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">local_shipping</span>
+<span class="bg-secondary text-white text-xs font-bold px-2 py-1 rounded-full">2</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">พร้อมส่ง</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">เตรียมพัสดุ</p>
+</div>
+</section>
+<!-- Weekly Sales Chart & Quick Actions -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Sales Chart -->
+<div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg text-on-surface">สถิติการขายรายสัปดาห์</h3>
+<select class="bg-surface-container text-on-surface-variant text-sm rounded-lg px-3 py-1 border-none focus:ring-2 focus:ring-primary">
+<option>สัปดาห์นี้</option>
+<option>สัปดาห์ที่แล้ว</option>
+</select>
+</div>
+<div class="flex items-end justify-between h-48 gap-2 px-2">
+<!-- Monday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t-lg relative group-hover:bg-primary/40 transition-colors chart-bar" style="height: 40%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿800</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">จ</span>
+</div>
+<!-- Tuesday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t-lg relative group-hover:bg-primary/40 transition-colors chart-bar" style="height: 65%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿1,300</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">อ</span>
+</div>
+<!-- Wednesday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary rounded-t-lg relative group-hover:bg-primary/80 transition-colors chart-bar" style="height: 85%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿1,700</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant font-bold text-primary">พ</span>
+</div>
+<!-- Thursday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t-lg relative group-hover:bg-primary/40 transition-colors chart-bar" style="height: 50%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿1,000</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">พฤ</span>
+</div>
+<!-- Friday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t-lg relative group-hover:bg-primary/40 transition-colors chart-bar" style="height: 70%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿1,400</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">ศ</span>
+</div>
+<!-- Saturday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t-lg relative group-hover:bg-primary/40 transition-colors chart-bar" style="height: 95%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿1,900</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">ส</span>
+</div>
+<!-- Sunday -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 rounded-t-lg relative group-hover:bg-primary/40 transition-colors chart-bar" style="height: 60%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">฿1,200</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">อา</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="space-y-4">
+<h3 class="font-title-lg text-title-lg text-on-surface px-1">จัดการด่วน</h3>
+<button class="w-full bg-primary text-on-primary p-4 rounded-xl flex items-center gap-4 hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-label-lg text-label-lg">เพิ่มสินค้าใหม่</span>
+</button>
+<button class="w-full bg-white text-on-surface border-2 border-outline/20 p-4 rounded-xl flex items-center gap-4 hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-tertiary">inventory_2</span>
+<span class="font-label-lg text-label-lg">จัดการสต็อก</span>
+</button>
+<button class="w-full bg-white text-on-surface border-2 border-outline/20 p-4 rounded-xl flex items-center gap-4 hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined text-secondary">star</span>
+<span class="font-label-lg text-label-lg">ดูรีวิวร้าน</span>
+</button>
+<div class="bg-tertiary-container text-on-tertiary-container p-5 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-lg text-label-lg font-bold">เคล็ดลับการขาย</p>
+<p class="text-xs opacity-90 mt-1">สินค้าเกษตรอินทรีย์กำลังเป็นที่นิยมในสัปดาห์นี้!</p>
+</div>
+<span class="material-symbols-outlined absolute right-2 bottom-2 text-4xl opacity-20">lightbulb</span>
+</div>
+</div>
+</section>
+<!-- Product Preview (Mini-list) -->
+<section class="bg-white rounded-xl shadow-sm overflow-hidden">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg text-on-surface">สินค้าในร้าน</h3>
+<button class="text-primary font-label-lg text-label-lg">ดูทั้งหมด</button>
+</div>
+<div class="divide-y divide-outline-variant/10">
+<!-- Item 1 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-lowest transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of vibrant, dew-kissed organic cherry tomatoes in a rustic wooden basket. The colors are rich and saturated, following a modern organic farm aesthetic. High resolution, shallow depth of field, bright morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmlcTYZomsD6CtIRQfcXIMqcX3W76P4D966ornWVCJy85zmLiANuoIFFgEP806Mb7BPGod-WLN5b26el5csf5sZNjmmTrEQwMduJ_OLPHWrb9cOUVbZld8YPJJ4HdU4qiu6oYjsruEOr_xu7SXPF2jRybLeAx4QtKyE9mPfMqMhAti6D3onWQKPAAmxVCPWus_cyATxDhDla0YkHoUeiF2YYA5FWTme6km-f2fsHj1KFRGVsDB7kYHhG_YANtn4o7a5yvUEr-sjO7z"/>
+</div>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg">มะเขือเทศเชอรี่ออร์แกนิก</p>
+<p class="text-xs text-on-surface-variant">เหลือ 24 ชิ้น</p>
+</div>
+<div class="text-right">
+<p class="font-label-lg text-label-lg text-primary">฿45</p>
+<span class="bg-primary-fixed-dim/20 text-on-primary-fixed-variant text-[10px] px-1.5 py-0.5 rounded">ขายดี</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-lowest transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a hand-woven bamboo basket with intricate traditional patterns. The texture of the natural fibers is clearly visible under warm, ambient light. Minimalist and clean product photography style for a modern community marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAksZQyuDO-PNJEpflTb95gqhBnALKLxhEeF5hK3XLNzJtqwuq1e9ZzPU24QSovSjT2LVCDSmOUcWx9LMvJUmY3LqG7Swb2NfPuMJ8WHJMPxY49kbSYElrfEyMghQife6uhDob_xlMZfmaJdDBqgqImxqnXx0PCZNDUNFm5cYpqP9v4Frpf8v86D715uzDsOE0kcg3jXQ3X-McD7G1dHoImq8o639luwaPWSqULlZ_xMV5KC40yZjMzAqtz5HZ6iEtNf5s8l27W4mSV"/>
+</div>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg">ตะกร้าหวายสานมือ</p>
+<p class="text-xs text-error font-bold">เหลือ 2 ชิ้น</p>
+</div>
+<div class="text-right">
+<p class="font-label-lg text-label-lg text-primary">฿250</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface dark:bg-surface-dim shadow-[0_-2px_10px_rgba(0,0,0,0.05)] shadow-lg flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-xl transition-all" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">หน้าแรก</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-xl transition-all" href="marketplace.html">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-md text-label-md">ตลาด</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform hover:text-on-primary-container" href="order.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">คำสั่งซื้อ</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-xl transition-all relative" href="notifications.html">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">แจ้งเตือน</span>
+<span class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-xl transition-all" href="user_profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">โปรไฟล์</span>
+</a>
+</nav>
+<script>
+        // Simple animation for chart bars on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 300);
+            });
+        });
+
+        // Toggle Active States (Mock interaction)
+        const navItems = document.querySelectorAll('nav a');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                navItems.forEach(i => {
+                    i.className = "flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-xl transition-all";
+                });
+                item.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform";
+            });
+        });
+    </script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body></html>
+
+
+
+

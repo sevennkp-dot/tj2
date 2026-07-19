@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ชุมชนมาร์เก็ต - Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#edeeef",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#693c00",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#ffdcbe",
+                      "inverse-primary": "#88d982",
+                      "on-surface": "#191c1d",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb870",
+                      "on-tertiary-fixed-variant": "#0c5216",
+                      "primary-fixed": "#a3f69c",
+                      "outline": "#707a6c",
+                      "tertiary-container": "#3a7b39",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#2e7d32",
+                      "on-primary-container": "#cbffc2",
+                      "surface-container-high": "#e7e8e9",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "primary": "#0d631b",
+                      "on-tertiary-fixed": "#002203",
+                      "on-tertiary-container": "#c8ffbf",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#2c1600",
+                      "on-primary-fixed": "#002204",
+                      "surface-variant": "#e1e3e4",
+                      "tertiary": "#1f6223",
+                      "secondary": "#8b5000",
+                      "surface": "#f8f9fa",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#005312",
+                      "surface-dim": "#d9dadb",
+                      "tertiary-fixed": "#acf4a4",
+                      "background": "#f8f9fa",
+                      "surface-tint": "#1b6d24",
+                      "on-secondary-container": "#653900",
+                      "primary-fixed-dim": "#88d982",
+                      "tertiary-fixed-dim": "#91d78a",
+                      "surface-bright": "#f8f9fa",
+                      "on-surface-variant": "#40493d",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-container-highest": "#e1e3e4",
+                      "secondary-container": "#ff9800",
+                      "outline-variant": "#bfcaba"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "label-lg": ["beVietnamPro"],
+                      "headline-lg": ["beVietnamPro"],
+                      "body-md": ["beVietnamPro"],
+                      "display-lg": ["beVietnamPro"],
+                      "body-lg": ["beVietnamPro"],
+                      "headline-lg-mobile": ["beVietnamPro"],
+                      "title-lg": ["beVietnamPro"],
+                      "label-md": ["beVietnamPro"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-white/20 shadow-sm flex items-center justify-between px-margin-mobile h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a local government official, smiling confidently. The lighting is warm and natural, suggesting an approachable leadership style. Background shows a clean, modern administrative office with subtle community branding elements in forest green and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3yjVKmx1g9n54ZDqiCG9UyB4Xssi-V7Qv5KCHYXRpSPm-cOU7rZxMrWADt2bHJZTkzSLYpZRdzjKM_p2GptyXEyY2PSn_5Ll-7ZsC-PGiOMNm_uOttLEMay0ArK4dj6s-W6jfi4AtHLvwPK-zKEaw3KVKIhzTD7k6P4SlP2Q0VCl6uURJeuh5cVRi2B8GtMS815c1JnJDMGNhnu0wibtNP4LzS8itk2auvnL_jkBPQY4qrICoNCn89GEVc4w1EzdGvbev_MhWdUnM"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">ชุมชนมาร์เก็ต</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200 relative">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-error text-[10px] text-on-error flex items-center justify-center rounded-full">3</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Welcome Section -->
+<section class="mb-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">แผงควบคุมผู้ดูแลระบบ</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">ข้อมูลสรุปภาพรวมเศรษฐกิจและสมาชิกในพื้นที่</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        30 วันที่ผ่านมา
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-full font-label-lg text-label-lg shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        ส่งออกรายงาน
+                    </button>
+</div>
+</div>
+</section>
+<!-- KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Members KPI -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<span class="text-primary font-label-lg text-label-lg bg-primary-fixed-dim/20 px-2 py-1 rounded-md">+4.2%</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface-variant mt-2">สมาชิกทั้งหมด</p>
+<p class="font-display-lg text-display-lg text-primary">1,250 <span class="text-body-md font-normal text-on-surface-variant">คน</span></p>
+</div>
+<!-- Shops KPI -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<span class="text-secondary font-label-lg text-label-lg bg-secondary-fixed/30 px-2 py-1 rounded-md">+12</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface-variant mt-2">ร้านค้าที่ใช้งานอยู่</p>
+<p class="font-display-lg text-display-lg text-secondary">85 <span class="text-body-md font-normal text-on-surface-variant">ร้าน</span></p>
+</div>
+<!-- Circulation KPI -->
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined">currency_bitcoin</span>
+</div>
+<span class="text-tertiary font-label-lg text-label-lg bg-tertiary-fixed-dim/20 px-2 py-1 rounded-md">+15.8%</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface-variant mt-2">ยอดหมุนเวียนทั้งหมด</p>
+<p class="font-display-lg text-display-lg text-tertiary">฿4.5M</p>
+</div>
+</div>
+<!-- Impact Banner -->
+<div class="mb-8 p-6 bg-gradient-to-r from-primary to-tertiary rounded-3xl text-on-primary flex items-center justify-between overflow-hidden relative shadow-lg">
+<div class="z-10 relative">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-lg text-label-lg tracking-wider uppercase">Community Impact</span>
+</div>
+<h3 class="font-title-lg text-title-lg md:text-[28px] mb-1">เงินหมุนเวียนในชุมชนเพิ่มขึ้น 15% ในเดือนนี้</h3>
+<p class="font-body-md text-body-md opacity-90">สร้างรายได้เพิ่มให้กับเกษตรกรท้องถิ่นกว่า 120 ครัวเรือน</p>
+</div>
+<div class="hidden md:block absolute right-0 top-0 h-full opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[200px] -mr-10">trending_up</span>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Bar Chart (Daily Circulation) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/20">
+<div class="flex items-center justify-between mb-8">
+<h4 class="font-title-lg text-title-lg text-on-surface">ยอดหมุนเวียนรายวัน</h4>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-primary"></span> ยอดขาย
+                        </span>
+<span class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-secondary"></span> เป้าหมาย
+                        </span>
+</div>
+</div>
+<div class="flex items-end justify-between h-[240px] gap-2 px-2">
+<!-- Simple CSS Bar Chart -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 45%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">จ.</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 60%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">อ.</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 55%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">พ.</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 85%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">พฤ.</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 70%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">ศ.</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 95%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">ส.</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg transition-all duration-700 hover:opacity-80" style="height: 80%;"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">อา.</span>
+</div>
+</div>
+</div>
+<!-- Pie Chart (Top Categories) -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/20">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-6">หมวดหมู่ยอดนิยม</h4>
+<div class="flex justify-center mb-8 relative">
+<!-- Simple SVG Donut Chart -->
+<svg class="w-48 h-48 rotate-[-90deg]" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#f3f4f5" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#0d631b" stroke-dasharray="45 100" stroke-dashoffset="0" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#8b5000" stroke-dasharray="25 100" stroke-dashoffset="-45" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#1f6223" stroke-dasharray="30 100" stroke-dashoffset="-70" stroke-width="3"></circle>
+</svg>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Top</p>
+<p class="font-title-lg text-title-lg text-primary">เกษตร</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-body-md text-body-md text-on-surface">ผักและผลไม้สด</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold">45%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-body-md text-body-md text-on-surface">สินค้า OTOP</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold">30%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-body-md text-body-md text-on-surface">อาหารแปรรูป</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold">25%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Section -->
+<section class="mt-8">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-4">กิจกรรมล่าสุด</h4>
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/20">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">รายการ</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">ร้านค้า</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">จำนวนเงิน</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">สถานะ</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shopping_basket</span>
+</div>
+<span class="font-body-md text-body-md font-medium">ข้าวหอมมะลิ 5กก.</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">สวนลุงบุญมี</td>
+<td class="px-6 py-4 font-label-lg text-label-lg font-bold">฿850</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-[12px] font-bold">สำเร็จ</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">lunch_dining</span>
+</div>
+<span class="font-body-md text-body-md font-medium">น้ำพริกหนุ่ม สูตรดั้งเดิม</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">แม่ประนอม ท้องถิ่น</td>
+<td class="px-6 py-4 font-label-lg text-label-lg font-bold">฿120</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-[12px] font-bold">สำเร็จ</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">checkroom</span>
+</div>
+<span class="font-body-md text-body-md font-medium">ผ้าซิ่นตีนจก ลายโบราณ</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">กลุ่มสตรีบ้านป่า</td>
+<td class="px-6 py-4 font-label-lg text-label-lg font-bold">฿2,400</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-[12px] font-bold">รอดำเนินการ</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 text-center">
+<button class="font-label-lg text-label-lg text-primary hover:underline">ดูรายการทั้งหมด</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface dark:bg-surface-dim shadow-[0_-2px_10px_rgba(0,0,0,0.05)] shadow-lg flex justify-around items-center h-20 px-2 pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">หน้าแรก</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-md text-label-md">ตลาด</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">คำสั่งซื้อ</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">แจ้งเตือน</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">โปรไฟล์</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interaction for bars
+        document.querySelectorAll('.flex-1.gap-2 div').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.classList.add('scale-x-105');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.classList.remove('scale-x-105');
+            });
+        });
+    </script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body></html>
+
+
+

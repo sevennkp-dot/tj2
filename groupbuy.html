@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ชุมชนมาร์เก็ต - กลุ่มซื้อพร้อมกัน</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#edeeef", "on-primary": "#ffffff",
+                        "on-error-container": "#93000a", "inverse-surface": "#2e3132",
+                        "surface-container-lowest": "#ffffff", "inverse-primary": "#88d982",
+                        "on-surface": "#191c1d", "on-tertiary": "#ffffff",
+                        "primary-fixed": "#a3f69c", "outline": "#707a6c",
+                        "on-secondary": "#ffffff", "primary-container": "#2e7d32",
+                        "on-primary-container": "#cbffc2", "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6", "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5", "primary": "#0d631b",
+                        "on-tertiary-container": "#c8ffbf", "on-error": "#ffffff",
+                        "on-primary-fixed": "#002204", "surface-variant": "#e1e3e4",
+                        "tertiary": "#1f6223", "secondary": "#8b5000", "surface": "#f8f9fa",
+                        "error": "#ba1a1a", "surface-dim": "#d9dadb", "background": "#f8f9fa",
+                        "on-secondary-container": "#653900", "primary-fixed-dim": "#88d982",
+                        "on-surface-variant": "#40493d", "inverse-on-surface": "#f0f1f2",
+                        "surface-container-highest": "#e1e3e4", "secondary-container": "#ff9800",
+                        "outline-variant": "#bfcaba"
+                    },
+                    spacing: { "margin-mobile": "16px", "margin-desktop": "64px" },
+                    fontSize: {
+                        "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .progress-bar { transition: width 0.6s ease; }
+    </style>
+  <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/20 shadow-sm flex items-center justify-between px-4 md:px-16 h-16">
+    <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-all active:scale-95">
+            <span class="material-symbols-outlined text-primary">arrow_back</span>
+        </a>
+        <h1 class="text-[20px] font-bold text-primary">กลุ่มซื้อพร้อมกัน</h1>
+    </div>
+    <div class="flex items-center gap-2">
+        <a href="user_profile.html" class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined">person</span>
+        </a>
+        <a href="cart.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-primary">
+            <span class="material-symbols-outlined">shopping_cart</span>
+        </a>
+    </div>
+</header>
+
+<main class="pt-20 px-4 md:px-16 max-w-4xl mx-auto">
+
+    <!-- Hero -->
+    <section class="mt-4 mb-8">
+        <div class="bg-gradient-to-br from-secondary to-[#a86300] rounded-3xl p-6 text-white relative overflow-hidden shadow-xl">
+            <div class="absolute -top-4 -right-4 w-32 h-32 bg-white/10 rounded-full"></div>
+            <div class="absolute -bottom-8 right-8 w-24 h-24 bg-white/10 rounded-full"></div>
+            <div class="relative">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-[28px]">people</span>
+                    <span class="text-sm bg-white/20 px-3 py-1 rounded-full font-semibold">ยิ่งมากยิ่งถูก</span>
+                </div>
+                <h2 class="text-headline-lg-mobile font-bold mb-1">รวมซื้อ ลดต้นทุน</h2>
+                <p class="text-sm text-white/80">รวมพลังกันสั่งสินค้าจำนวนมาก ได้ราคาส่งทุกครัวเรือน</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-8">
+        <h3 class="font-bold text-[16px] text-on-surface mb-4">วิธีการสั่งซื้อกลุ่ม</h3>
+        <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white border border-outline-variant/20 rounded-2xl p-4 text-center shadow-sm">
+                <div class="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center mx-auto mb-2">
+                    <span class="material-symbols-outlined text-white text-[20px]">how_to_reg</span>
+                </div>
+                <p class="text-xs font-bold text-on-surface">1. จอง</p>
+                <p class="text-[10px] text-on-surface-variant mt-1">กดร่วมรายการที่สนใจ ระบุจำนวน</p>
+            </div>
+            <div class="bg-white border border-outline-variant/20 rounded-2xl p-4 text-center shadow-sm">
+                <div class="w-10 h-10 bg-secondary/80 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <span class="material-symbols-outlined text-white text-[20px]">groups</span>
+                </div>
+                <p class="text-xs font-bold text-on-surface">2. รวมคน</p>
+                <p class="text-[10px] text-on-surface-variant mt-1">รอให้ครบจำนวนขั้นต่ำที่กำหนด</p>
+            </div>
+            <div class="bg-white border border-outline-variant/20 rounded-2xl p-4 text-center shadow-sm">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
+                    <span class="material-symbols-outlined text-white text-[20px]">local_shipping</span>
+                </div>
+                <p class="text-xs font-bold text-on-surface">3. รับของ</p>
+                <p class="text-[10px] text-on-surface-variant mt-1">สั่งและแจกของที่จุดรับในหมู่บ้าน</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Chips -->
+    <div class="flex gap-3 overflow-x-auto pb-3 mb-6 hide-scrollbar">
+        <button onclick="filterGroup('all', this)" class="gb-chip flex items-center gap-1.5 px-5 py-2 bg-secondary text-white rounded-full text-sm font-semibold whitespace-nowrap shadow-md">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span> ทั้งหมด
+        </button>
+        <button onclick="filterGroup('open', this)" class="gb-chip flex items-center gap-1.5 px-5 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]">lock_open</span> เปิดรับสมัคร
+        </button>
+        <button onclick="filterGroup('agri', this)" class="gb-chip flex items-center gap-1.5 px-5 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]">potted_plant</span> เกษตร
+        </button>
+        <button onclick="filterGroup('food', this)" class="gb-chip flex items-center gap-1.5 px-5 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]">grocery</span> อาหาร/ของกินใช้
+        </button>
+    </div>
+
+    <!-- Group Buy Items -->
+    <div id="group-grid" class="grid grid-cols-1 gap-5 mb-10">
+
+        <!-- Group Buy 1: ปุ๋ยอินทรีย์ -->
+        <div data-cat="agri" data-status="open" class="gb-item bg-white border border-outline-variant/20 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+            <div class="flex flex-col md:flex-row">
+                <div class="bg-primary/10 w-full md:w-36 flex items-center justify-center py-8 md:py-0 flex-shrink-0">
+                    <span class="material-symbols-outlined text-primary text-[64px]">potted_plant</span>
+                </div>
+                <div class="p-6 flex-1">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">เกษตร</span>
+                            <h3 class="font-bold text-[17px] text-on-surface mt-1">ปุ๋ยอินทรีย์รวม 50 กระสอบ</h3>
+                            <p class="text-xs text-on-surface-variant">ราคาปกติ 250 บาท/ถุง → <span class="text-primary font-bold">ราคากลุ่ม 190 บาท/ถุง</span></p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <p class="text-[10px] text-on-surface-variant">ประหยัดได้</p>
+                            <p class="text-[22px] font-bold text-secondary leading-none">24%</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="mb-4">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-on-surface-variant">ร่วมแล้ว <strong class="text-on-surface" id="g1-joined">32</strong> ครัวเรือน</span>
+                            <span class="text-on-surface-variant">เป้าหมาย <strong class="text-on-surface">50</strong></span>
+                        </div>
+                        <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-primary rounded-full" style="width:64%"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 text-[11px] text-on-surface-variant">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> ปิดรับ 25 ต.ค.</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> รับที่ศาลาหมู่บ้าน</span>
+                        </div>
+                        <button onclick="joinGroup(this, 'g1-joined', 32, 50, 'ปุ๋ยอินทรีย์')" class="px-5 py-2 bg-secondary text-white text-sm font-bold rounded-xl active:scale-95 transition-all flex-shrink-0">
+                            ร่วมสั่ง
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Group Buy 2: น้ำมันปาล์ม -->
+        <div data-cat="food" data-status="open" class="gb-item bg-white border border-outline-variant/20 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+            <div class="flex flex-col md:flex-row">
+                <div class="bg-secondary-container/30 w-full md:w-36 flex items-center justify-center py-8 md:py-0 flex-shrink-0">
+                    <span class="material-symbols-outlined text-secondary text-[64px]">grocery</span>
+                </div>
+                <div class="p-6 flex-1">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <span class="bg-secondary-container/50 text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full">อาหาร/ของกินใช้</span>
+                            <h3 class="font-bold text-[17px] text-on-surface mt-1">น้ำมันปาล์มบริสุทธิ์ขนาด 5 ลิตร (แพ็ก 20 แกลลอน)</h3>
+                            <p class="text-xs text-on-surface-variant">ราคาปกติ 185 บาท → <span class="text-primary font-bold">ราคากลุ่ม 148 บาท/แกลลอน</span></p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <p class="text-[10px] text-on-surface-variant">ประหยัดได้</p>
+                            <p class="text-[22px] font-bold text-secondary leading-none">20%</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-on-surface-variant">ร่วมแล้ว <strong class="text-on-surface" id="g2-joined">14</strong> ครัวเรือน</span>
+                            <span class="text-on-surface-variant">เป้าหมาย <strong class="text-on-surface">20</strong></span>
+                        </div>
+                        <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-secondary rounded-full" style="width:70%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 text-[11px] text-on-surface-variant">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> ปิดรับ 22 ต.ค.</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> รับที่ร้านค้าสหกรณ์</span>
+                        </div>
+                        <button onclick="joinGroup(this, 'g2-joined', 14, 20, 'น้ำมันปาล์ม')" class="px-5 py-2 bg-secondary text-white text-sm font-bold rounded-xl active:scale-95 transition-all flex-shrink-0">
+                            ร่วมสั่ง
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Group Buy 3: เมล็ดพันธุ์ (Closed - funded) -->
+        <div data-cat="agri" data-status="closed" class="gb-item bg-white border border-outline-variant/20 rounded-2xl overflow-hidden shadow-sm opacity-70">
+            <div class="flex flex-col md:flex-row">
+                <div class="bg-outline/10 w-full md:w-36 flex items-center justify-center py-8 md:py-0 flex-shrink-0 relative">
+                    <span class="material-symbols-outlined text-outline text-[64px]">eco</span>
+                    <div class="absolute inset-0 bg-surface/60 flex items-center justify-center">
+                        <span class="bg-primary text-on-primary text-[10px] font-bold px-3 py-1 rounded-full">ครบจำนวนแล้ว!</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full">เกษตร</span>
+                            <h3 class="font-bold text-[17px] text-on-surface mt-1">เมล็ดพันธุ์ข้าวโพดหวาน (50 ซอง)</h3>
+                            <p class="text-xs text-on-surface-variant">ราคาปกติ 45 บาท/ซอง → <span class="text-primary font-bold">ราคากลุ่ม 30 บาท/ซอง</span></p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <p class="text-[10px] text-on-surface-variant">ช่วยประหยัด</p>
+                            <p class="text-[22px] font-bold text-primary leading-none">33%</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-on-surface-variant">ร่วมแล้ว <strong class="text-on-surface">50</strong> ครัวเรือน</span>
+                            <span class="text-green-700 font-bold">✓ ครบแล้ว!</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-primary rounded-full" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-on-surface-variant">
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> กำลังดำเนินการสั่ง</span>
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> รับที่ศาลาหมู่บ้าน 28 ต.ค.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Bottom Nav -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
+    <div class="flex justify-around items-center h-20 px-2">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90" href="dashboard.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-[11px] font-medium mt-1">หน้าแรก</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90" href="marketplace.html">
+            <span class="material-symbols-outlined">storefront</span>
+            <span class="text-[11px] font-medium mt-1">ตลาด</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90" href="order.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="text-[11px] font-medium mt-1">คำสั่งซื้อ</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90" href="notifications.html">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="text-[11px] font-medium mt-1">แจ้งเตือน</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90" href="user_profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[11px] font-medium mt-1">โปรไฟล์</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-secondary text-white text-sm font-semibold py-3 px-6 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-10">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span id="toast-msg">เข้าร่วมกลุ่มแล้ว!</span>
+</div>
+
+<script>
+    function filterGroup(type, chip) {
+        document.querySelectorAll('.gb-chip').forEach(b => {
+            b.className = "gb-chip flex items-center gap-1.5 px-5 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap";
+        });
+        chip.className = "gb-chip flex items-center gap-1.5 px-5 py-2 bg-secondary text-white rounded-full text-sm font-semibold whitespace-nowrap shadow-md";
+
+        document.querySelectorAll('.gb-item').forEach(card => {
+            const cat = card.getAttribute('data-cat');
+            const status = card.getAttribute('data-status');
+            if (type === 'all') card.style.display = 'block';
+            else if (type === 'open') card.style.display = (status === 'open') ? 'block' : 'none';
+            else card.style.display = (cat === type) ? 'block' : 'none';
+        });
+    }
+
+    function joinGroup(btn, countId, current, target, name) {
+        const newCount = current + 1;
+        const el = document.getElementById(countId);
+        el.textContent = newCount;
+        const pct = Math.min(Math.round((newCount / target) * 100), 100);
+        el.closest('.p-6').querySelector('.progress-bar').style.width = pct + '%';
+
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> ร่วมแล้ว!';
+        btn.className = "px-5 py-2 bg-surface-container-high text-on-surface-variant text-sm font-bold rounded-xl cursor-default flex items-center gap-1 flex-shrink-0";
+
+        showToast(`เข้าร่วมกลุ่มซื้อ "${name}" แล้ว!`);
+
+        if (newCount >= target) {
+            setTimeout(() => showToast(`🎉 ครบจำนวน! กำลังดำเนินการสั่ง "${name}"`), 3200);
+        }
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.className = "fixed top-20 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-secondary text-white text-sm font-semibold py-3 px-6 rounded-full shadow-xl opacity-100 pointer-events-none transition-all duration-300 translate-y-0";
+        setTimeout(() => {
+            t.className = "fixed top-20 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-secondary text-white text-sm font-semibold py-3 px-6 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-10";
+        }, 2800);
+    }
+</script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body>
+</html>
+
+
+
+
+

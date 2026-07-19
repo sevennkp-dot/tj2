@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>รายละเอียดสินค้า - ชุมชนมาร์เก็ต</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#edeeef",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#693c00",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#ffdcbe",
+                      "inverse-primary": "#88d982",
+                      "on-surface": "#191c1d",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb870",
+                      "on-tertiary-fixed-variant": "#0c5216",
+                      "primary-fixed": "#a3f69c",
+                      "outline": "#707a6c",
+                      "tertiary-container": "#3a7b39",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#2e7d32",
+                      "on-primary-container": "#cbffc2",
+                      "surface-container-high": "#e7e8e9",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1d",
+                      "surface-container-low": "#f3f4f5",
+                      "primary": "#0d631b",
+                      "on-tertiary-fixed": "#002203",
+                      "on-tertiary-container": "#c8ffbf",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#2c1600",
+                      "on-primary-fixed": "#002204",
+                      "surface-variant": "#e1e3e4",
+                      "tertiary": "#1f6223",
+                      "secondary": "#8b5000",
+                      "surface": "#f8f9fa",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#005312",
+                      "surface-dim": "#d9dadb",
+                      "tertiary-fixed": "#acf4a4",
+                      "background": "#f8f9fa",
+                      "surface-tint": "#1b6d24",
+                      "on-secondary-container": "#653900",
+                      "primary-fixed-dim": "#88d982",
+                      "tertiary-fixed-dim": "#91d78a",
+                      "surface-bright": "#f8f9fa",
+                      "on-surface-variant": "#40493d",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-container-highest": "#e1e3e4",
+                      "secondary-container": "#ff9800",
+                      "outline-variant": "#bfcaba"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "label-lg": ["beVietnamPro"],
+                      "headline-lg": ["beVietnamPro"],
+                      "body-md": ["beVietnamPro"],
+                      "display-lg": ["beVietnamPro"],
+                      "body-lg": ["beVietnamPro"],
+                      "headline-lg-mobile": ["beVietnamPro"],
+                      "title-lg": ["beVietnamPro"],
+                      "label-md": ["beVietnamPro"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top AppBar (Mobile Sub-page Logic: Hide standard nav) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-white/20 shadow-sm flex items-center justify-between px-margin-mobile h-16">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 transition-all" onclick="history.back()">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-title-lg font-bold text-primary truncate max-w-[200px]">รายละเอียดสินค้า</h1>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+<a href="cart.html" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 transition-all text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="shopping_cart">shopping_cart</span>
+</a>
+</div>
+</header>
+<main class="pt-16 max-w-screen-xl mx-auto">
+<!-- Image Carousel -->
+<section class="relative w-full aspect-square md:aspect-video bg-surface-container overflow-hidden">
+<div class="flex h-full transition-transform duration-500 ease-out" id="carousel">
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover" data-alt="A high-quality, professional product photograph of a premium glass jar filled with golden, viscous wild honey. The jar has a rustic kraft paper label with traditional Thai typography. The scene is set in a lush forest environment with dappled sunlight filtering through green leaves, emphasizing the natural and organic origin. The lighting is warm and inviting, highlighting the honey's rich texture and amber clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMPsTnRiY2ADvKG-jmGsQB1FwYRM1mz-YA4r10B6t-VN5ZMM-KTCqEqQm3I-egYQAAwsxIswhFVvyEYhYNlDnPVMo5BSh6FFgZj2K0BCIy0_r2rz5xWNa2qvKd6H3d8lvqzKHm851PQSLf-8VxQf8FxM5TGoemROOTCNrF2HkKNyD1tyHlE_Pb0nfIMFctvszaEUnxeoueVofN_bNoK3PZRfP4at8E8aBPkg0j1n1k_KESYM0Jy_q76jB-VOnwC-_23yHZTN7M4Y8a"/>
+</div>
+<div class="min-w-full h-full relative">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a wooden honey dipper being lifted from a jar of dark amber wild honey, showing thick ribbons of liquid gold dripping back into the jar. The background is a blurred rural kitchen setting with ceramic plates and fresh wildflowers. The style is modern yet homey, utilizing a soft forest green and warm orange color palette to evoke a sense of healthy, community-made produce." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCofCBkJdPJ0IbYA4uPzwE80jqvYVKDN9EWv5L4IuQ7j4onj9C6-dC3oO2QVOupIPm4GB-wOJ9ewnO4YXYmxKlviCz-dzEgLnUa2jTlTRtmrCA-VY6eEuukCn6nWSbJ4nomUc3f4ZlbcDxjKeKPZ_dQW_zofgZvCxgRAryq96amPuI7qGD9-asxvp_bKkwH79gSngOnegVjItkU1x9za43NoezCEe9dGtNzrZ84qoIsVYyzXYTgI4uajQEb0Z5NGUqGSzIvFTR8cTe"/>
+</div>
+</div>
+<!-- Indicators -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-white/50"></div>
+<div class="w-2 h-2 rounded-full bg-white/50"></div>
+</div>
+</section>
+<!-- Product Info Canvas -->
+<div class="px-margin-mobile md:px-margin-desktop py-lg space-y-lg">
+<!-- Title & Price Section -->
+<section class="space-y-sm">
+<div class="flex justify-between items-start gap-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">น้ำผึ้งป่าเดือนห้า (วิสาหกิจชุมชน)</h2>
+<button class="mt-1 text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-secondary font-headline-lg text-[32px]">฿220</span>
+<span class="text-on-surface-variant line-through font-label-lg">฿250</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label-lg text-on-surface-variant">4.9 (24 รีวิว)</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-error-container text-on-error-container rounded-full font-label-md">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span>
+                    เหลือ 5 ชิ้น
+                </div>
+</section>
+<!-- Product Details Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/30">
+<h3 class="font-title-lg text-primary mb-2">รายละเอียดสินค้า</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        น้ำผึ้งธรรมชาติแท้ 100% จากป่าต้นน้ำ เก็บเกี่ยวเฉพาะช่วงเดือนห้าซึ่งเป็นช่วงที่มีความชื้นต่ำที่สุด ทำให้ได้น้ำผึ้งที่เข้มข้น มีกลิ่นหอมดอกไม้ป่านานาพรรณ ปราศจากสารกันเสียและการแต่งสีกลิ่นสังเคราะห์
+                    </p>
+</div>
+<!-- Shop Info & Map Card -->
+<div class="bg-surface p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[28px]">storefront</span>
+</div>
+<div>
+<h4 class="font-title-lg text-on-surface">วิสาหกิจชุมชนบ้านทุ่ง</h4>
+<p class="font-label-md text-on-surface-variant">ตอบกลับภายใน 2 ชม.</p>
+</div>
+<button onclick="location.href='shop_dashboard.html'" class="ml-auto px-4 py-2 border-2 border-primary text-primary rounded-full font-label-lg hover:bg-primary-container/10 transition-colors">
+                            ดูร้านค้า
+                        </button>
+</div>
+<!-- Map Snippet -->
+<div class="relative w-full h-32 rounded-lg overflow-hidden bg-surface-container-high border border-outline-variant">
+<div class="absolute inset-0 grayscale opacity-70" data-location="Chiang Mai, Thailand" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB3R0EiFToJeppo02QjWyovb5ETw4xsiXWikz3OADvxE1CRCRli5eUlVKZ_Q_a3w-9iAwOLcjoeoF9CbhZvN7FNaHDXbiJbojKTg5dw7s0Eu3TvrjQII3FdOb6_1wa1UH54eAkCnGpPL9HU0ei_-b5p2vPCm8w4feSKsq65x4PRG3--HsG7t7EijmCVlQ-Uk82pi2sBuMfiWV2ixSxei7z0LloM0zgWuvwyYY4IobfI6X-EZdDostR5a1ewEPxHE7UYwaLQ6f2lD03A')"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-md text-on-surface">อ.แม่ริม จ.เชียงใหม่</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-on-surface">คะแนนและรีวิว</h3>
+<button class="text-primary font-label-lg flex items-center">
+                        ดูทั้งหมด <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex overflow-x-auto gap-md no-scrollbar pb-2">
+<!-- Review Card 1 -->
+<div class="min-w-[280px] bg-white p-md rounded-xl border border-outline-variant shadow-sm space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<span class="font-label-lg">สมชาย ร.</span>
+<div class="ml-auto text-secondary-container flex">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2">น้ำผึ้งหอมมากครับ แพ็คมาอย่างดีเลย ส่งไวมากด้วย แนะนำครับร้านนี้</p>
+</div>
+<!-- Review Card 2 -->
+<div class="min-w-[280px] bg-white p-md rounded-xl border border-outline-variant shadow-sm space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<span class="font-label-lg">นงลักษณ์ พ.</span>
+<div class="ml-auto text-secondary-container flex">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]">star</span>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-2">รสชาติกลมกล่อมมาก เอามาผสมมะนาวตอนเช้าสดชื่นสุดๆ ค่ะ</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Sticky Bottom Actions -->
+<nav class="fixed bottom-0 w-full bg-surface/90 backdrop-blur-lg border-t border-outline-variant/30 p-4 md:px-margin-desktop z-50">
+<div class="max-w-screen-xl mx-auto flex gap-4 items-center h-14">
+<button class="w-14 h-14 flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-label-md">แชท</span>
+</button>
+<div class="h-8 w-px bg-outline-variant"></div>
+<button class="flex-1 h-full bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container font-label-lg rounded-full flex items-center justify-center gap-2 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+                เพิ่มลงตะกร้า
+            </button>
+<button onclick="location.href='cart.html'" class="flex-1 h-full bg-primary hover:bg-primary-container text-on-primary font-label-lg rounded-full flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md">
+                ซื้อเลย
+            </button>
+</div>
+</nav>
+<script>
+        // Simple Carousel Interaction
+        const carousel = document.getElementById('carousel');
+        let currentIdx = 0;
+        const totalSlides = 3; // Placeholder has 2 but logic is 3
+
+        setInterval(() => {
+            currentIdx = (currentIdx + 1) % 2;
+            carousel.style.transform = `translateX(-${currentIdx * 100}%)`;
+            
+            // Update indicators (simplified)
+            const indicators = document.querySelectorAll('#carousel + div > div');
+            indicators.forEach((ind, i) => {
+                ind.className = i === currentIdx ? 'w-2 h-2 rounded-full bg-primary transition-all' : 'w-2 h-2 rounded-full bg-white/50 transition-all';
+            });
+        }, 4000);
+
+        // Sticky Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('glass-header');
+            } else {
+                header.classList.remove('glass-header');
+            }
+        });
+    </script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+</body></html>
+
+
+

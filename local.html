@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>บริการชุมชนและประกาศรับซื้อ - ชุมชนมาร์เก็ต</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#edeeef",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#693c00",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdcbe",
+                    "inverse-primary": "#88d982",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb870",
+                    "on-tertiary-fixed-variant": "#0c5216",
+                    "primary-fixed": "#a3f69c",
+                    "outline": "#707a6c",
+                    "tertiary-container": "#3a7b39",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2e7d32",
+                    "on-primary-container": "#cbffc2",
+                    "surface-container-high": "#e7e8e9",
+                    "error-container": "#ffdad6",
+                    "on-background": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "primary": "#0d631b",
+                    "on-tertiary-fixed": "#002203",
+                    "on-tertiary-container": "#c8ffbf",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#2c1600",
+                    "on-primary-fixed": "#002204",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary": "#1f6223",
+                    "secondary": "#8b5000",
+                    "surface": "#f8f9fa",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-dim": "#d9dadb",
+                    "tertiary-fixed": "#acf4a4",
+                    "background": "#f8f9fa",
+                    "surface-tint": "#1b6d24",
+                    "on-secondary-container": "#653900",
+                    "primary-fixed-dim": "#88d982",
+                    "tertiary-fixed-dim": "#91d78a",
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#40493d",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-container": "#ff9800",
+                    "outline-variant": "#bfcaba"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "2xl": "48px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "display-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "title-lg": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(12, 1fr);
+            }
+            .bento-item-span-4 { grid-column: span 4; }
+            .bento-item-span-6 { grid-column: span 6; }
+            .bento-item-span-8 { grid-column: span 8; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-white/20 shadow-sm flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-3">
+<a href="user_profile.html" class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center text-on-primary-container block">
+<span class="material-symbols-outlined">person</span>
+</a>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">ชุมชนมาร์เก็ต</h1>
+</div>
+<div class="flex items-center gap-4">
+<a href="cart.html" class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200 block text-primary text-center flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+</a>
+</div>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Local Services Header -->
+<section class="mb-8">
+<div class="flex items-end justify-between mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">บริการในพื้นที่</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">ค้นหาช่างฝีมือและบริการขนส่งที่เชื่อใจได้ในชุมชนของคุณ</p>
+</div>
+</div>
+<!-- Categories Chips -->
+<div class="flex gap-3 overflow-x-auto pb-4 no-scrollbar">
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-full font-label-lg text-label-lg whitespace-nowrap shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">grid_view</span> ทั้งหมด
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">electrical_services</span> ช่างไฟ
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">plumbing</span> ช่างประปา
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span> รถรับจ้าง
+                </button>
+</div>
+<!-- Service Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Service Card 1 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-white/40 flex flex-col hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional electrician in a clean blue uniform working on a modern electrical panel in a bright Thai community home. The scene is well-lit with natural light, emphasizing a sense of reliable service and expertise. The aesthetic is clean and trustworthy, featuring forest green accents consistent with the community market brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7Ysi0AmFjgmiCp9BjTfFoCktBlQC9Z0zSEjN21iVz8y1pauIjo15148aWMEfJ23QlvVkUJQr4mAb2xEQgjXLGt3ISOSV6OoUb4Y5eV7oWFCA6-lG6lowCDrPOHSvOc26tZAKKGLS9qpYumlFAjp08Ej6GFp3BGvLtqVpTfKsd74yjQE3EDopRfjPj5rw5SSHengTXTpx7jI0DCPvzYc14QBUHnHFNZ-Ol76DlK6WH0FuIOTMvSeIPgDP4vndpyilG5Yh_zMn8_UL6"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg text-on-surface">4.9</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded text-[10px] font-bold uppercase tracking-wider">ช่างไฟ</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">ช่างสมชาย รับเดินไฟบ้าน</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">บริการแก้ไขไฟช็อต ติดตั้งหลอดไฟ ปลั๊กไฟ และระบบไฟฟ้าในอาคารทุกชนิด ประสบการณ์กว่า 15 ปี</p>
+<div class="mt-auto flex gap-2">
+<button onclick="openBookingModal('ช่างสมชาย รับเดินไฟบ้าน', 'ช่างไฟ')" class="flex-grow bg-primary text-on-primary py-3 rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span> จองคิว
+                            </button>
+<a href="tel:0812345678" class="w-12 h-12 border border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">call</span>
+</a>
+<button class="w-12 h-12 border border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-white/40 flex flex-col hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A local plumber fixing a copper pipe system in a modern kitchen setting. The image is captured in a high-quality lifestyle photography style with soft morning sunlight. The focus is on the skilled hands of the worker and professional tools, conveying expertise and cleanliness. Muted tones and forest green branding elements are integrated into the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI5cUBAydvtQm0kaCo6Qy3L9W18gDHNqozJXfyRivEN2jAko2cf5cTgFDNgd9SJdCsGtqLw9RJ5CORx3mOgtb8BWzcbDjEfp6XuDUGfVnXwgc9KJ_F4attaakzHBfReSPr2sLNPNOXJ11Hf73S-_95x90xo_yzWvQIbHp7Xsdzy2rOE3VvsSj-eIcqulHnMWRNZdjIrKpRmXqTS4CKOpKO5xDBWZbfP1qofPjUE6kjBQFJfM-CSMASujPQr_q9-4BmMU0iXR0325PR"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg text-on-surface">4.8</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded text-[10px] font-bold uppercase tracking-wider">ช่างประปา</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">ช่างนิด ประปาซิ่ง</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">แก้ท่อตัน ซ่อมปั๊มน้ำ ติดตั้งแทงค์น้ำ บริการรวดเร็วทันใจ ราคาเป็นกันเอง ในเขตพื้นที่ใกล้เคียง</p>
+<div class="mt-auto flex gap-2">
+<button onclick="openBookingModal('ช่างนิด ประปาซิ่ง', 'ช่างประปา')" class="flex-grow bg-primary text-on-primary py-3 rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span> จองคิว
+                            </button>
+<a href="tel:0823456789" class="w-12 h-12 border border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">call</span>
+</a>
+<button class="w-12 h-12 border border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-white/40 flex flex-col hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A reliable local transport truck parked in a lush green Thai rural landscape during the golden hour. The truck is clean and well-maintained, suggesting professional logistics services. The lighting is warm and inviting, highlighting the agricultural prosperity of the region. The composition uses a wide angle to show both the vehicle and the local community context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP51IPQPwpByziPrrHW0kcVU0ULcmjM1RNT5d5bmjeprgBdxlTHEZfAdF1dCSCDMnQHMjTZ_1VGtzTrT-26AgRXWyNiSavO4SSsalvMhq6bIiWJBgMzLJVn69Ny1QP1NFzSdTZOkzdxc_fBYpHtA3XW_2Wxm7lLOYaZ0ghiK03xUVOLp3L9F3hNMvr9SzC6gB2lA9AVlG0VdDTvTA9GdO7JlPGPovwU9B_9tOb1kSQqgjijbq406ohfSnsFIpgDF2Uns6hp6RTqsou"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg text-on-surface">4.7</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded text-[10px] font-bold uppercase tracking-wider">รถรับจ้าง</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">ลุงดี ขนส่งทั่วไทย</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">บริการย้ายบ้าน ขนพืชผลทางการเกษตร ขนของทั่วไป รถกระบะคอกสูง ปลอดภัย สินค้าไม่เสียหาย</p>
+<div class="mt-auto flex gap-2">
+<button onclick="openBookingModal('ลุงดี ขนส่งทั่วไทย', 'รถรับจ้าง')" class="flex-grow bg-primary text-on-primary py-3 rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span> จองคิว
+                            </button>
+<a href="tel:0834567890" class="w-12 h-12 border border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">call</span>
+</a>
+<button class="w-12 h-12 border border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Buy Request Section Removed -->
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface dark:bg-surface-dim shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
+<div class="flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="dashboard.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md mt-1">หน้าแรก</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-transform active:scale-90" href="marketplace.html">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-md text-label-md mt-1">ตลาด</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="order.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md mt-1">คำสั่งซื้อ</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="notifications.html">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md mt-1">แจ้งเตือน</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-transform active:scale-90" href="user_profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">โปรไฟล์</span>
+</a>
+</div>
+</nav>
+<!-- FAB for Desktop and Tablet -->
+<button class="hidden md:flex fixed bottom-8 right-8 bg-secondary-container text-on-secondary-container w-16 h-16 rounded-full shadow-2xl items-center justify-center hover:scale-110 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<script>
+        // Simple micro-interaction for chips
+        document.querySelectorAll('.overflow-x-auto button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.overflow-x-auto button').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-on-primary');
+                    btn.classList.add('bg-white', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                });
+                this.classList.remove('bg-white', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                this.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+
+        // Scroll animation for items
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bg-white, .bg-surface-container-low').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+
+        // Booking system logic
+        window.openBookingModal = function(serviceName, serviceCat) {
+            document.getElementById('booking-service-name').value = serviceName;
+            document.getElementById('booking-service-cat').value = serviceCat;
+            document.getElementById('booking-target-title').innerText = `บริการ: ${serviceName}`;
+            document.getElementById('booking-target-cat').innerText = `หมวดหมู่: ${serviceCat}`;
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
+
+            const overlay = document.getElementById('booking-overlay');
+            const modal = document.getElementById('booking-modal');
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+                modal.classList.remove('translate-y-full');
+            });
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeBookingModal = function() {
+            const overlay = document.getElementById('booking-overlay');
+            const modal = document.getElementById('booking-modal');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('opacity-0');
+            modal.classList.add('translate-y-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        };
+
+        window.submitBooking = function(event) {
+            event.preventDefault();
+            const name = document.getElementById('booking-service-name').value;
+            const cat = document.getElementById('booking-service-cat').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const notes = document.getElementById('booking-notes').value;
+            const phone = document.getElementById('booking-phone').value;
+
+            // Thai Date formatting
+            const dateParts = date.split('-');
+            const thMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const yearTH = parseInt(dateParts[0]) + 543;
+            const monthTH = thMonths[parseInt(dateParts[1]) - 1];
+            const dateText = `${parseInt(dateParts[2])} ${monthTH} ${yearTH}`;
+
+            const newBooking = {
+                id: 'bk-' + Date.now(),
+                serviceName: name,
+                category: cat,
+                dateText: dateText,
+                time: time,
+                notes: notes,
+                phone: phone,
+                status: 'รอช่างตอบรับ',
+                createdAt: new Date().toISOString()
+            };
+
+            const oldBookings = JSON.parse(localStorage.getItem('community_bookings') || '[]');
+            oldBookings.unshift(newBooking);
+            localStorage.setItem('community_bookings', JSON.stringify(oldBookings));
+
+            closeBookingModal();
+            showLocalToast('🎉 จองคิวสำเร็จ! ติดตามสถานะได้ที่หน้าโปรไฟล์ของคุณ');
+            document.getElementById('booking-form').reset();
+        };
+
+        function showLocalToast(msg) {
+            const toast = document.getElementById('local-toast');
+            toast.innerText = msg;
+            toast.className = "fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] bg-primary text-on-primary text-sm font-semibold py-3 px-6 rounded-full shadow-xl opacity-100 transition-all duration-300 translate-y-0";
+            setTimeout(() => {
+                toast.className = "fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] bg-primary text-on-primary text-sm font-semibold py-3 px-6 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2";
+            }, 3000);
+        }
+    </script>
+<script src="shared/community-data.js"></script>
+<script src="shared/community-state.js"></script>
+<script src="shared/community-shell.js"></script>
+<!-- Booking Modal Overlay -->
+<div id="booking-overlay" class="fixed inset-0 bg-black/45 z-[60] hidden opacity-0 transition-opacity duration-300" onclick="closeBookingModal()"></div>
+
+<!-- Booking Modal Sheet -->
+<div id="booking-modal" class="fixed bottom-0 left-0 right-0 z-[70] bg-white rounded-t-3xl shadow-2xl translate-y-full transition-transform duration-300 max-h-[85vh] flex flex-col max-w-xl mx-auto">
+  <div class="flex items-center justify-between px-6 pt-5 pb-3 border-b border-gray-100">
+    <h2 class="font-bold text-xl text-on-surface">จองคิวรับบริการ</h2>
+    <button onclick="closeBookingModal()" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <form id="booking-form" onsubmit="submitBooking(event)" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+    <input type="hidden" id="booking-service-name" />
+    <input type="hidden" id="booking-service-cat" />
+    
+    <div class="bg-primary/5 p-4 rounded-2xl border border-primary/10">
+      <p class="text-sm font-semibold text-primary" id="booking-target-title">บริการ: ช่างสมชาย</p>
+      <p class="text-xs text-on-surface-variant mt-1" id="booking-target-cat">หมวดหมู่: ช่างไฟ</p>
+    </div>
+
+    <div>
+      <label class="block text-label-md font-label-md text-on-surface-variant mb-1">เลือกวันที่รับบริการ *</label>
+      <input type="date" id="booking-date" required class="w-full h-12 bg-surface-container-low border border-outline-variant focus:border-primary rounded-xl px-4 outline-none font-body-md text-[14px]" />
+    </div>
+
+    <div>
+      <label class="block text-label-md font-label-md text-on-surface-variant mb-1">เลือกช่วงเวลา *</label>
+      <select id="booking-time" required class="w-full h-12 bg-surface-container-low border border-outline-variant focus:border-primary rounded-xl px-4 outline-none font-body-md text-[14px]">
+        <option value="" disabled selected>เลือกเวลา...</option>
+        <option value="09:00 - 12:00 น.">ช่วงเช้า (09:00 - 12:00 น.)</option>
+        <option value="13:00 - 16:00 น.">ช่วงบ่าย (13:00 - 16:00 น.)</option>
+        <option value="17:00 - 20:00 น.">ช่วงเย็น (17:00 - 20:00 น.)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-label-md font-label-md text-on-surface-variant mb-1">รายละเอียดปัญหาหรือความต้องการเพิ่มเติม *</label>
+      <textarea id="booking-notes" required rows="3" class="w-full bg-surface-container-low border border-outline-variant focus:border-primary rounded-xl p-4 outline-none font-body-md text-[14px]" placeholder="เช่น ต้องการให้ซ่อมปลั๊กไฟห้องครัว 2 จุด..."></textarea>
+    </div>
+
+    <div>
+      <label class="block text-label-md font-label-md text-on-surface-variant mb-1">เบอร์โทรศัพท์ติดต่อกลับ *</label>
+      <input type="tel" id="booking-phone" required class="w-full h-12 bg-surface-container-low border border-outline-variant focus:border-primary rounded-xl px-4 outline-none font-body-md text-[14px]" placeholder="เช่น 081-234-5678" />
+    </div>
+
+    <div class="pt-2">
+      <button type="submit" class="w-full py-4 bg-primary text-white rounded-2xl font-bold text-base active:scale-95 transition-transform shadow-md">
+        ยืนยันการจองคิว
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Simple Toast -->
+<div id="local-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] bg-primary text-on-primary text-sm font-semibold py-3 px-6 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+</body></html>
+
+
+
+

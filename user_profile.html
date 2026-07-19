@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ชุมชนมาร์เก็ต - โปรไฟล์</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Be Vietnam Pro", sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="shared/community-theme.css" />
+</head>
+<body class="bg-background pb-32 text-on-background">
+  <script src="shared/community-data.js"></script>
+  <script src="shared/community-state.js"></script>
+  <script src="shared/community-shell.js"></script>
+
+  <header class="fixed top-0 z-50 w-full border-b border-white/20 bg-surface/80 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
+      <h1 class="text-headline-lg-mobile font-bold text-primary">ชุมชนมาร์เก็ต</h1>
+      <a href="cart.html" class="relative flex h-10 w-10 items-center justify-center rounded-full text-primary">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span data-cart-count class="absolute -right-1 -top-1 hidden min-w-5 h-5 items-center justify-center rounded-full bg-error px-1 text-[10px] font-semibold text-white">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 pt-20">
+    <section class="mt-6 text-center">
+      <img id="profile-avatar" class="mx-auto h-32 w-32 rounded-full border-4 border-white object-cover shadow-lg" alt="avatar" />
+      <h2 id="profile-name" class="mt-4 text-headline-lg-mobile text-on-surface"></h2>
+      <p id="profile-membership" class="mx-auto mt-2 inline-flex rounded-full bg-primary-container/20 px-4 py-1 text-label-lg text-primary"></p>
+    </section>
+
+    <section class="mt-8 grid grid-cols-2 gap-3">
+      <div class="rounded-xl bg-surface-container-low p-4 text-center shadow-sm">
+        <span id="profile-orders" class="text-[24px] font-bold text-primary">0</span>
+        <p class="text-label-md text-on-surface-variant">คำสั่งซื้อ</p>
+      </div>
+      <div class="rounded-xl bg-secondary-container p-4 text-center shadow-sm">
+        <span id="profile-bookings" class="text-[24px] font-bold text-on-secondary-container">0</span>
+        <p class="text-label-md text-on-secondary-container/80">การนัดหมาย</p>
+      </div>
+    </section>
+
+    <section class="mt-8 space-y-3">
+      <a href="order.html" class="flex items-center justify-between rounded-2xl bg-white p-4 shadow-sm">
+        <span>ประวัติคำสั่งซื้อ</span>
+        <span class="material-symbols-outlined">chevron_right</span>
+      </a>
+
+      <div class="space-y-4 rounded-2xl bg-white p-5 shadow-sm">
+        <h3 class="flex items-center gap-1.5 border-b border-gray-100 pb-3 text-base font-bold text-on-surface">
+          <span class="material-symbols-outlined text-primary">calendar_month</span>
+          ประวัติการนัดหมายบริการ
+        </h3>
+        <div id="bookings-list" class="space-y-3">
+          <p class="py-2 text-sm text-on-surface-variant">ไม่มีการนัดหมายบริการในขณะนี้</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white p-4 shadow-sm">
+        <p class="text-sm text-on-surface-variant">ที่อยู่จัดส่ง</p>
+        <p id="profile-address" class="mt-2 leading-relaxed"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed bottom-0 w-full rounded-t-xl bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+    <div class="flex h-20 items-center justify-around px-2">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="dashboard.html"><span class="material-symbols-outlined">home</span><span class="text-[11px]">หน้าแรก</span></a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="marketplace.html"><span class="material-symbols-outlined">storefront</span><span class="text-[11px]">ตลาด</span></a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="order.html"><span class="material-symbols-outlined">receipt_long</span><span class="text-[11px]">คำสั่งซื้อ</span></a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant" href="notifications.html"><span class="material-symbols-outlined">notifications</span><span class="text-[11px]">แจ้งเตือน</span></a>
+      <a class="flex flex-col items-center justify-center rounded-full bg-primary-container px-4 py-1 text-on-primary-container" href="user_profile.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">person</span><span class="text-[11px]">โปรไฟล์</span></a>
+    </div>
+  </nav>
+
+  <script>
+    function renderProfile() {
+      const { profile, orders } = CommunityState.getState();
+      const bookings = JSON.parse(localStorage.getItem("community_bookings") || "[]");
+
+      document.getElementById("profile-avatar").src = profile.avatar || "";
+      document.getElementById("profile-name").textContent = profile.name || "-";
+      document.getElementById("profile-membership").textContent = profile.membership || "-";
+      document.getElementById("profile-orders").textContent = orders.length;
+      document.getElementById("profile-bookings").textContent = bookings.length;
+      document.getElementById("profile-address").textContent = profile.address || "-";
+
+      renderBookings(bookings);
+    }
+
+    function renderBookings(bookings) {
+      const listContainer = document.getElementById("bookings-list");
+      if (!listContainer) return;
+
+      if (bookings.length === 0) {
+        listContainer.innerHTML = '<p class="py-2 text-sm text-on-surface-variant">ไม่มีการนัดหมายบริการในขณะนี้</p>';
+        return;
+      }
+
+      listContainer.innerHTML = bookings.map((booking) => `
+        <div class="relative space-y-2 rounded-xl border border-outline-variant/10 bg-surface-container-low p-4">
+          <div class="flex items-start justify-between">
+            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${booking.status === "รอช่างตอบรับ" ? "bg-yellow-100 text-yellow-800" : "bg-primary-container text-on-primary-container"}">${booking.status}</span>
+            <span class="text-[10px] text-on-surface-variant">${booking.dateText}</span>
+          </div>
+          <div>
+            <h4 class="text-[14px] font-bold text-on-surface">${booking.serviceName}</h4>
+            <p class="mt-0.5 text-xs text-on-surface-variant">ช่วงเวลา: ${booking.time}</p>
+            <p class="mt-1 overflow-hidden text-ellipsis text-xs text-on-surface-variant">รายละเอียด: ${booking.notes}</p>
+          </div>
+          <div class="mt-1 flex items-center justify-between border-t border-outline-variant/10 pt-2">
+            <span class="text-[11px] text-on-surface-variant">เบอร์ช่าง/ติดต่อ: ${booking.phone || "-"}</span>
+            ${booking.status === "รอช่างตอบรับ" ? `<button onclick="cancelBooking('${booking.id}')" class="text-[11px] font-semibold text-error hover:underline">ยกเลิกการจอง</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.cancelBooking = function(id) {
+      if (confirm("คุณต้องการยกเลิกการจองคิวนี้ใช่หรือไม่?")) {
+        let bookings = JSON.parse(localStorage.getItem("community_bookings") || "[]");
+        bookings = bookings.filter((booking) => booking.id !== id);
+        localStorage.setItem("community_bookings", JSON.stringify(bookings));
+        renderProfile();
+      }
+    };
+
+    CommunityState.subscribe(renderProfile);
+    renderProfile();
+  </script>
+</body>
+</html>
